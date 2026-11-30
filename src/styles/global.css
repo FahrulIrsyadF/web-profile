@@ -642,8 +642,11 @@ main {
 .hero-char {
   display: inline-block;
   overflow: hidden;
-  padding: 0.02em 0.012em 0.1em;
-  margin-bottom: -0.1em;
+  /* The mask is wider than the letter: with tight negative tracking the glyph overhangs its
+     advance, and a tight mask shaved the right edge off round letters (the "o" and "w" of Now).
+     Negative margins cancel the padding, so spacing and measured widths do not change. */
+  padding: 0.02em 0.09em 0.1em;
+  margin: 0 -0.09em -0.1em;
   vertical-align: top;
 }
 .hero-char > span {
