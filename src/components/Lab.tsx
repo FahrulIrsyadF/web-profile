@@ -23,7 +23,10 @@ function useQrPath(text: string) {
 export function Lab() {
   const root = useRef<HTMLElement>(null)
   const t = useT()
-  const labUrl = typeof window !== 'undefined' ? `${window.location.origin}/lab/` : '/lab/'
+  // The published domain when known, so a QR scanned off localhost or a preview deploy still
+  // opens the real site; otherwise whatever origin this page is served from.
+  const site = import.meta.env.VITE_SITE_URL || (typeof window !== 'undefined' ? window.location.origin : '')
+  const labUrl = `${site}/lab/`
   const qr = useQrPath(labUrl)
 
   useGSAP(
