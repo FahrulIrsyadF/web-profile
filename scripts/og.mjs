@@ -1,4 +1,4 @@
-// Renders the link-preview images (1200 × 630) into public/og/.
+// Renders the link-preview images (1200 × 630, centre-weighted for square crops) into public/og/.
 // Run: npm run og   (re-run whenever titles or copy below change)
 import { chromium } from 'playwright'
 import { mkdirSync } from 'node:fs'
@@ -10,44 +10,22 @@ const out = resolve(here, '../public/og')
 mkdirSync(out, { recursive: true })
 const template = pathToFileURL(resolve(here, 'og/template.html')).href
 
+// title: lines split by "|", <em> for the serif accent. p: where the page sits on the ruler (0..1).
+// Keep the important parts short: WhatsApp Desktop shows only a centred square of the card.
 const pages = [
-  {
-    id: 'home',
-    kicker: 'Portfolio / 2026',
-    title: 'Fahrul <em>Irsyad</em>',
-    sub: 'Frontend developer. Interfaces for hospital billing desks, plant shops and support queues.',
-    path: '/',
-    p: 0,
-    label: 'INDEX',
-  },
-  {
-    id: 'now',
-    kicker: 'Now',
-    title: 'Now<em>.</em>',
-    sub: 'What I am working on, building, learning and playing at the moment.',
-    path: '/now/',
-    p: 0.38,
-    label: 'NOW',
-  },
+  { id: 'home', kicker: 'Frontend Developer', title: 'Fahrul|<em>Irsyad</em>', path: '/', p: 0, label: 'INDEX' },
+  { id: 'now', kicker: 'Fahrul Irsyad Fianto', title: 'Now<em>.</em>', size: 190, path: '/now/', p: 0.38, label: 'NOW', corner: 'Now / 2026' },
   {
     id: 'lab',
     kicker: 'Invitation Lab',
-    title: 'Invitations <em>that move</em>',
-    sub: 'Animated wedding invitations, drawn entirely in code. Every name and date in them is fictional.',
+    title: 'Invitations|<em>that move</em>',
     path: '/lab/',
-    p: 0.42,
+    p: 0.41,
     label: 'LAB',
     theme: 'ink',
+    corner: 'After hours',
   },
-  {
-    id: 'colophon',
-    kicker: 'Colophon',
-    title: 'Colophon <em>&amp; uses</em>',
-    sub: 'How this site is made: type, colour, design decisions and the stack behind the ruler.',
-    path: '/colophon/',
-    p: 0.7,
-    label: 'STACK',
-  },
+  { id: 'colophon', kicker: 'How this site is made', title: 'Colophon|<em>&amp; uses</em>', path: '/colophon/', p: 0.7, label: 'STACK', corner: 'Colophon' },
 ]
 
 const browser = await chromium.launch()

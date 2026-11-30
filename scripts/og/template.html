@@ -2,6 +2,11 @@
 <html>
   <head>
     <meta charset="utf-8" />
+    <!--
+      1200 × 630 link-preview card, centre-weighted: WhatsApp Desktop (and some other clients)
+      crop it to a centred square (x 285–915), so everything that matters sits in that square
+      and the corners only carry extras for the wide version.
+    -->
     <style>
       @font-face {
         font-family: 'Geist';
@@ -44,29 +49,63 @@
         overflow: hidden;
         position: relative;
       }
-      .card {
+      .corner {
         position: absolute;
-        inset: 0 120px 0 0;
-        padding: 56px 64px;
-        display: grid;
-        grid-template-rows: auto 1fr auto;
-      }
-      .meta,
-      .foot {
-        display: flex;
-        justify-content: space-between;
         font-family: 'Geist Mono', monospace;
-        font-size: 19px;
+        font-size: 17px;
         color: var(--mute);
         letter-spacing: 0.02em;
       }
+      .corner b {
+        color: var(--fg);
+        font-weight: 500;
+      }
+      .tl {
+        left: 56px;
+        top: 48px;
+      }
+      .tr {
+        right: 56px;
+        top: 48px;
+      }
+      .bl {
+        left: 56px;
+        bottom: 40px;
+      }
+      .br {
+        right: 56px;
+        bottom: 40px;
+      }
+      /* corners carry extras for the wide card and must stay outside the centre square */
+      .center {
+        position: absolute;
+        left: 315px;
+        width: 570px;
+        top: 56px;
+        height: 318px;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        text-align: center;
+        gap: 22px;
+      }
+      .kicker {
+        font-family: 'Geist Mono', monospace;
+        font-size: 20px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
       .title {
-        align-self: end;
-        font-size: 132px;
-        font-weight: 380;
-        letter-spacing: -0.065em;
-        line-height: 0.88;
-        margin-left: -6px;
+        display: grid;
+        justify-items: center;
+        font-weight: 400;
+        letter-spacing: -0.06em;
+        line-height: 0.9;
+      }
+      .title span {
+        display: block;
+        white-space: nowrap;
       }
       .title em {
         font-family: 'Instrument Serif', serif;
@@ -75,116 +114,146 @@
         letter-spacing: -0.02em;
         color: var(--accent);
       }
-      .sub {
-        font-size: 30px;
-        line-height: 1.3;
-        letter-spacing: -0.015em;
-        max-width: 860px;
-        margin: 28px 0 40px;
-      }
-      .foot {
-        border-top: 1px solid var(--line);
-        padding-top: 22px;
-      }
-      .foot b {
-        color: var(--fg);
-        font-weight: 500;
-      }
-      /* the ruler */
-      .rail {
+      /* the tape: a window onto the ruler, centred on this page's reading */
+      .tape {
         position: absolute;
+        left: 0;
         right: 0;
+        top: 476px;
+        height: 0;
+      }
+      .spine {
+        position: absolute;
         top: 0;
-        bottom: 0;
-        width: 120px;
-        border-left: 1px solid var(--line);
+        height: 2px;
+        background: var(--fg);
       }
       .tick {
         position: absolute;
-        right: 0;
-        height: 2px;
+        top: 0;
+        width: 2px;
+        margin-left: -1px;
         background: var(--fg);
       }
       .num {
         position: absolute;
-        right: 64px;
+        top: 34px;
+        transform: translateX(-50%);
         font-family: 'Geist Mono', monospace;
-        font-size: 13px;
+        font-size: 15px;
         color: var(--mute);
-        transform: translateY(-50%);
       }
       .needle {
         position: absolute;
-        left: -16px;
-        right: 0;
-        height: 3px;
+        left: 599px;
+        top: -40px;
+        width: 3px;
+        height: 70px;
         background: var(--accent);
+      }
+      .needle::before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: -9px;
+        border: 7px solid transparent;
+        border-bottom: 0;
+        border-top: 10px solid var(--accent);
       }
       .readout {
         position: absolute;
-        right: 136px;
-        transform: translateY(-50%);
+        left: 600px;
+        top: -88px;
+        transform: translateX(-50%);
+        white-space: nowrap;
         background: var(--fg);
         color: var(--bg);
         font-family: 'Geist Mono', monospace;
-        font-size: 20px;
-        padding: 6px 12px;
-        border-radius: 7px;
+        font-size: 22px;
+        padding: 7px 14px;
+        border-radius: 8px;
+      }
+      .readout i {
+        font-style: normal;
+        opacity: 0.65;
+        margin-left: 10px;
+        letter-spacing: 0.08em;
       }
     </style>
   </head>
   <body>
-    <div class="card">
-      <div class="meta"><span id="kicker"></span><span>8.22° S, 114.37° E</span></div>
-      <div>
-        <h1 class="title" id="title"></h1>
-        <p class="sub" id="sub"></p>
-      </div>
-      <div class="foot"><span><b>Fahrul Irsyad Fianto</b> · Frontend Developer</span><span id="path"></span></div>
+    <span class="corner tl" id="kicker2"></span>
+    <span class="corner tr">8.22° S, 114.37° E</span>
+    <span class="corner bl"><b>Fahrul Irsyad Fianto</b></span>
+    <span class="corner br" id="path"></span>
+
+    <div class="center">
+      <span class="kicker" id="kicker"></span>
+      <h1 class="title" id="title"></h1>
     </div>
-    <div class="rail" id="rail"></div>
+
+    <div class="tape" id="tape"></div>
+
     <script>
       const q = new URLSearchParams(location.search)
-      document.getElementById('kicker').textContent = q.get('kicker') || ''
-      document.getElementById('title').innerHTML = q.get('title') || ''
-      document.getElementById('sub').textContent = q.get('sub') || ''
-      document.getElementById('path').textContent = q.get('path') || ''
+      const kicker = q.get('kicker') || ''
+      document.getElementById('kicker').textContent = kicker
+      document.getElementById('kicker2').textContent = q.get('corner') || 'Portfolio / 2026'
+      document.getElementById('path').textContent = q.get('path') || '/'
       if (q.get('theme') === 'ink') document.body.classList.add('ink')
-      const p = Number(q.get('p') || 0)
-      const rail = document.getElementById('rail')
-      const PAD = 28
-      const H = 630 - PAD * 2
-      const y = (f) => PAD + f * H
-      // Ticks every 2 percent, swelling around the needle like the site's ruler.
-      for (let i = 0; i <= 50; i++) {
-        const f = i / 50
-        const major = i % 5 === 0
-        const lens = Math.exp(-(((f - p) / 0.06) ** 2))
-        const el = document.createElement('i')
-        el.className = 'tick'
-        el.style.top = y(f) - 1 + 'px'
-        el.style.width = (major ? 26 : 14) + lens * 40 + 'px'
-        el.style.opacity = major ? 0.85 : 0.35
-        rail.appendChild(el)
-        if (major && i % 10 === 0 && Math.abs(f - p) > 0.07) {
+
+      // Title lines are separated by "|"; each line is fitted to the centre square.
+      const title = document.getElementById('title')
+      ;(q.get('title') || '').split('|').forEach((line) => {
+        const s = document.createElement('span')
+        s.innerHTML = line
+        title.appendChild(s)
+      })
+      let size = Number(q.get('size') || 150)
+      title.style.fontSize = size + 'px'
+      // 500px wide leaves a margin inside the square crop; the height keeps the second line clear
+      // of the readout, serif descenders included.
+      const fits = () => [...title.children].every((s) => s.scrollWidth <= 500) && title.offsetHeight <= 236
+      while (!fits() && size > 60) title.style.fontSize = --size + 'px'
+
+      // Tape: 1 tick per percent is too busy at this size; one every 2%, majors every 10%.
+      // The needle stays at the centre; the scale slides so it reads this page's position.
+      const p = Number(q.get('p') || 0) * 100
+      const PX = 11 // pixels per percent
+      const tape = document.getElementById('tape')
+      const x = (v) => 600 + (v - p) * PX
+      const spine = document.createElement('i')
+      spine.className = 'spine'
+      spine.style.left = Math.max(0, x(0)) + 'px'
+      spine.style.right = Math.max(0, 1200 - x(100)) + 'px'
+      tape.appendChild(spine)
+      for (let v = 0; v <= 100; v += 2) {
+        const at = x(v)
+        if (at < -2 || at > 1202) continue
+        const major = v % 10 === 0
+        const lens = Math.exp(-(((v - p) / 7) ** 2)) // the magnifier around the needle
+        const t = document.createElement('i')
+        t.className = 'tick'
+        t.style.left = at + 'px'
+        t.style.height = (major ? 22 : 11) + lens * 16 + 'px'
+        t.style.opacity = major ? 0.9 : 0.4
+        tape.appendChild(t)
+        if (major && Math.abs(v - p) > 3) {
           const n = document.createElement('span')
           n.className = 'num'
-          n.style.top = y(f) + 'px'
-          n.textContent = Math.round(f * 100)
-          rail.appendChild(n)
+          n.style.left = at + 'px'
+          n.style.top = 22 + lens * 16 + 12 + 'px'
+          n.textContent = String(v).padStart(3, '0')
+          tape.appendChild(n)
         }
       }
       const needle = document.createElement('i')
       needle.className = 'needle'
-      needle.style.top = y(p) - 1.5 + 'px'
-      rail.appendChild(needle)
+      tape.appendChild(needle)
       const r = document.createElement('span')
       r.className = 'readout'
-      r.style.top = y(p) + 'px'
-      r.style.right = '136px'
-      r.textContent = String(Math.round(p * 100)).padStart(3, '0') + ' ' + (q.get('label') || '')
-      document.body.appendChild(r)
-      r.style.position = 'absolute'
+      r.innerHTML = String(Math.round(p)).padStart(3, '0') + '<i>' + (q.get('label') || '') + '</i>'
+      tape.appendChild(r)
     </script>
   </body>
 </html>
