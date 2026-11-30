@@ -1,6 +1,5 @@
 import { useRef } from 'react'
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { cases } from '../data/profile'
 import { reducedMotion } from '../lib/scroll'
@@ -24,15 +23,6 @@ export function Work() {
 
   useGSAP(
     () => {
-      // The page goes dark for the work section.
-      ScrollTrigger.create({
-        // Stays dark through the Lab: work by day, lab after hours.
-        trigger: root.current,
-        start: 'top 55%',
-        endTrigger: document.getElementById('lab'), // element, not selector: useGSAP scopes selectors to this section
-        end: 'bottom 45%',
-        onToggle: (self) => (document.documentElement.dataset.theme = self.isActive ? 'ink' : 'paper'),
-      })
       if (reducedMotion) return
       gsap.utils.toArray<HTMLElement>('.case').forEach((c) => {
         gsap.from(c.querySelector('.spec'), {

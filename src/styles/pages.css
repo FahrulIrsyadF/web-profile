@@ -22,6 +22,50 @@
   color: var(--bg);
 }
 
+/* Theme toggle: a disc, half ink and half paper, that turns over when the theme flips. */
+.theme-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  transition: border-color 0.25s;
+}
+.theme-btn:hover {
+  border-color: var(--fg);
+}
+.theme-disc {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--fg);
+  background: linear-gradient(90deg, var(--fg) 50%, transparent 50%);
+  transition: transform 0.6s var(--ease);
+}
+html[data-theme='ink'] .theme-disc {
+  transform: rotate(180deg);
+}
+
+/* While the theme swaps, every colour changes in the same frame: nothing trails behind on its
+   own transition. */
+html.theme-swap *,
+html.theme-swap *::before,
+html.theme-swap *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+html.theme-swap .theme-disc {
+  transition-duration: 0.6s !important;
+}
+/* The circle reveal (src/lib/theme.ts) replaces the default cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 .foot-link {
   color: var(--mute);
   border-bottom: 1px solid var(--line-2);
@@ -208,8 +252,9 @@
     padding: 8px 12px;
   }
 }
-/* 320–380px: the name wrapped onto two lines; tighten the gaps and keep it on one. */
-@media (max-width: 380px) {
+/* Phones: name, Lab, Now, theme, language and Contact share one row. Tighten everything so
+   the name stays on one line. */
+@media (max-width: 420px) {
   .nav-name span {
     white-space: nowrap;
   }
@@ -225,14 +270,30 @@
   .nav-cta {
     padding: 7px 10px;
   }
+  .lang button {
+    padding: 4px 5px;
+  }
+  .theme-btn {
+    width: 26px;
+    height: 26px;
+  }
 }
-/* 320px still came up ~30px short. Lab stays one tap away on the ruler, so its nav link goes. */
-@media (max-width: 350px) {
+/* 351–380px: Lab stays one tap away on the ruler, so its nav link goes. */
+@media (max-width: 380px) {
   .nav-links a[href$='#lab'] {
     display: none;
   }
   .nav-name {
     font-size: 13px;
+  }
+}
+/* 320px: not even the short name fits; the glyph still links home, and Lab comes back. */
+@media (max-width: 350px) {
+  .nav-name {
+    display: none;
+  }
+  .nav-links a[href$='#lab'] {
+    display: inline;
   }
 }
 

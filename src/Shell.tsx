@@ -10,8 +10,6 @@ import { Palette } from './components/Palette'
 
 export type PageId = 'home' | 'now' | 'colophon' | 'notfound'
 
-const THEME_COLOR = { paper: '#EEEDE7', ink: '#141413' }
-
 /** Nav, ruler and smooth scroll shared by every page. */
 export function Shell({ page, sections, children }: { page: PageId; sections?: SectionRef[]; children: ReactNode }) {
   const { lang } = useLang()
@@ -32,18 +30,6 @@ export function Shell({ page, sections, children }: { page: PageId; sections?: S
       const id = window.location.hash.slice(1)
       if (id && document.getElementById(id)) loaderDone.then(() => window.setTimeout(() => scrollToId(id), 120))
     })
-  }, [])
-
-  // The browser bar follows the page theme on phones (Work and Lab go dark).
-  useEffect(() => {
-    const html = document.documentElement
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-    if (!meta) return
-    const sync = () => meta.setAttribute('content', html.dataset.theme === 'ink' ? THEME_COLOR.ink : THEME_COLOR.paper)
-    const mo = new MutationObserver(sync)
-    mo.observe(html, { attributes: true, attributeFilter: ['data-theme'] })
-    sync()
-    return () => mo.disconnect()
   }, [])
 
   // Remember the reading position before the copy swaps…

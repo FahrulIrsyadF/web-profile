@@ -5,8 +5,10 @@
   --ink: #141413;
   --ink-2: #1c1c1a;
   --accent: #e8461e;
-  --ok: #4f9a5c;
-  --warn: #c9962f;
+  /* status text: deepened on paper so a small pill still reads (4.5:1); the swatches keep the
+     brand values */
+  --ok: #3b7d47;
+  --warn: #8f6512;
 
   --bg: var(--paper);
   --fg: var(--ink);
@@ -34,6 +36,8 @@ html[data-theme='ink'] {
   --mute: rgba(238, 237, 231, 0.55);
   --line: rgba(238, 237, 231, 0.13);
   --line-2: rgba(238, 237, 231, 0.3);
+  --ok: #4f9a5c;
+  --warn: #c9962f;
   color-scheme: dark;
 }
 
@@ -81,9 +85,6 @@ body {
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  transition:
-    background-color 0.7s var(--ease),
-    color 0.7s var(--ease);
   overflow-x: clip;
 }
 ::selection {

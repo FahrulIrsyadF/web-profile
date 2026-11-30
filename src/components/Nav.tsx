@@ -4,6 +4,7 @@ import { scrollToId } from '../lib/scroll'
 import { useLang, useT, type Lang } from '../lib/i18n'
 import type { PageId } from '../Shell'
 import { isMac, openPalette } from './Palette'
+import { toggleTheme, useTheme } from '../lib/theme'
 
 export function useLocalTime() {
   const fmt = () =>
@@ -26,6 +27,29 @@ export function LangToggle() {
         </button>
       ))}
     </div>
+  )
+}
+
+/** Light / dark. The new theme spreads out from the button. */
+export function ThemeToggle() {
+  const theme = useTheme()
+  const t = useT()
+  const dark = theme === 'ink'
+  const label = dark ? t({ en: 'Switch to light mode', id: 'Ganti ke mode terang' }) : t({ en: 'Switch to dark mode', id: 'Ganti ke mode gelap' })
+  return (
+    <button
+      type="button"
+      className="theme-btn"
+      aria-label={label}
+      title={label}
+      aria-pressed={dark}
+      onClick={(e) => {
+        const r = e.currentTarget.getBoundingClientRect()
+        toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
+      }}
+    >
+      <span className="theme-disc" aria-hidden />
+    </button>
   )
 }
 
@@ -72,6 +96,7 @@ export function Nav({ page = 'home' }: { page?: PageId }) {
           <kbd>{isMac ? '⌘' : 'Ctrl'}</kbd>
           <kbd>K</kbd>
         </button>
+        <ThemeToggle />
         <LangToggle />
         <a href={home ? '#contact' : '/#contact'} className="nav-cta" onClick={jump('contact')}>
           {t({ en: 'Contact', id: 'Kontak' })}

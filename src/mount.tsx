@@ -9,6 +9,7 @@ import './styles/sections.css'
 import './styles/pages.css'
 import { LangProvider } from './lib/i18n'
 import { person } from './data/profile'
+import { initTheme } from './lib/theme'
 
 /**
  * Last line of defence: one demo throwing should not leave a blank page. Shows a plain
@@ -44,6 +45,7 @@ class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
 }
 
 export function mount(node: ReactNode) {
+  initTheme()
   ReactDOM.createRoot(document.getElementById('root')!).render(
     <React.StrictMode>
       <Boundary>

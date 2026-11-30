@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { cases, person, sections } from '../data/profile'
 import { getLenis, scrollState, scrollToId } from '../lib/scroll'
 import { pick, useLang, useT, type T } from '../lib/i18n'
+import { getTheme, toggleTheme } from '../lib/theme'
 import type { PageId } from '../Shell'
 
 /** Open the palette from anywhere (the nav button, the 404 page). */
@@ -36,7 +37,7 @@ function rulerAt(id: string) {
 }
 
 /**
- * Ctrl/⌘ + K: jump to any section, case study or page, copy the email, switch language.
+ * Ctrl/⌘ + K: jump to any section, case study or page, copy the email, switch language or theme.
  * Each section shows its position on the ruler, so the index and the scrollbar read the same.
  */
 export function Palette({ page }: { page: PageId }) {
@@ -173,6 +174,20 @@ export function Palette({ page }: { page: PageId }) {
         run: () => {
           close()
           requestAnimationFrame(() => setLang(lang === 'en' ? 'id' : 'en'))
+        },
+      },
+      {
+        key: 'do-theme',
+        group: 'do',
+        label:
+          getTheme() === 'ink'
+            ? { en: 'Switch to light mode', id: 'Ganti ke mode terang' }
+            : { en: 'Switch to dark mode', id: 'Ganti ke mode gelap' },
+        words: 'theme tema dark light gelap terang mode night malam',
+        hint: getTheme() === 'ink' ? '○' : '●',
+        run: () => {
+          close()
+          requestAnimationFrame(() => toggleTheme({ x: innerWidth / 2, y: innerHeight / 2 }))
         },
       },
       { key: 'do-gh', group: 'do', label: 'GitHub', words: 'code repo', hint: '↗', run: tab(person.github) },

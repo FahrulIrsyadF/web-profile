@@ -5,18 +5,19 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import type { Connect, Plugin } from 'vite'
 import type { ServerResponse } from 'node:http'
 
-/** Inlines src/loader/preloader.html at the `<!-- preloader -->` marker of each page. */
-function preloader(): Plugin {
-  const file = resolve(__dirname, 'src/loader/preloader.html')
+/**
+ * Inlines src/loader/<name>.html at each `<!-- name -->` marker: the theme script in <head> and
+ * the preloader after <body>. They have to run before the bundle arrives.
+ */
+function inlineSnippets(names: string[]): Plugin {
+  const read = (name: string) =>
+    readFileSync(resolve(__dirname, `src/loader/${name}.html`), 'utf8').replace(/^<!--[\s\S]*?-->\s*/, '')
   return {
-    name: 'preloader',
+    name: 'inline-snippets',
     transformIndexHtml: {
       // After Vite's own HTML pass, so the inline style and script ship exactly as written.
       order: 'post',
-      handler: (html) =>
-        html.includes('<!-- preloader -->')
-          ? html.replace('<!-- preloader -->', readFileSync(file, 'utf8').replace(/^<!--[\s\S]*?-->\s*/, ''))
-          : html,
+      handler: (html) => names.reduce((out, n) => (out.includes(`<!-- ${n} -->`) ? out.replace(`<!-- ${n} -->`, read(n)) : out), html),
     },
   }
 }
@@ -78,7 +79,7 @@ function notFoundPage(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), preloader(), notFoundPage()],
+  plugins: [react(), inlineSnippets(['theme', 'preloader']), notFoundPage()],
   // Multi-page: unknown paths get a real 404 in dev and preview instead of falling back to index.html.
   appType: 'mpa',
   build: {

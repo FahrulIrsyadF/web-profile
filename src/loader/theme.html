@@ -1,0 +1,17 @@
+<!--
+  Theme, decided before the first paint so a dark-mode reader never sees a light flash.
+  Inlined at the "theme" marker comment in each page's head by vite.config.ts; src/lib/theme.ts
+  takes over once the bundle runs. A saved choice wins, otherwise the system setting.
+-->
+<script>
+  ;(function () {
+    var t
+    try {
+      t = localStorage.getItem('theme')
+    } catch (e) {}
+    if (t !== 'ink' && t !== 'paper') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'ink' : 'paper'
+    document.documentElement.setAttribute('data-theme', t)
+    var m = document.querySelector('meta[name="theme-color"]')
+    if (m) m.setAttribute('content', t === 'ink' ? '#141413' : '#EEEDE7')
+  })()
+</script>

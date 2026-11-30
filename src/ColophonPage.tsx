@@ -48,11 +48,11 @@ const FONTS: { name: string; family: string; by: T; role: T; sample: T; italic?:
 ]
 
 const COLOURS: { name: T; hex: string; use: T; dark?: boolean }[] = [
-  { name: { en: 'Paper', id: 'Kertas' }, hex: '#EEEDE7', use: { en: 'Background by day', id: 'Latar di bagian terang' } },
-  { name: { en: 'Ink', id: 'Tinta' }, hex: '#141413', use: { en: 'Text, and the night sections', id: 'Teks, dan latar section gelap' }, dark: true },
-  { name: 'Vermilion', hex: '#E8461E', use: { en: 'Only what is measured, live or tappable', id: 'Hanya untuk yang diukur, live, atau bisa diketuk' }, dark: true },
-  { name: { en: 'Signal green', id: 'Hijau sinyal' }, hex: '#4F9A5C', use: { en: 'Resolved, in session, in court', id: 'Resolved, sedang praktik, bola masuk' }, dark: true },
-  { name: { en: 'Amber', id: 'Kuning' }, hex: '#C9962F', use: { en: 'Pending, starting soon', id: 'Pending, segera mulai' }, dark: true },
+  { name: { en: 'Paper', id: 'Kertas' }, hex: '#EEEDE7', use: { en: 'Background in light mode, text in dark', id: 'Latar di mode terang, teks di mode gelap' } },
+  { name: { en: 'Ink', id: 'Tinta' }, hex: '#141413', use: { en: 'Text in light mode, background in dark', id: 'Teks di mode terang, latar di mode gelap' }, dark: true },
+  { name: 'Vermilion', hex: '#E8461E', use: { en: 'Only what is measured, live or tappable', id: 'Hanya untuk yang diukur, live, atau bisa diketuk' } },
+  { name: { en: 'Signal green', id: 'Hijau sinyal' }, hex: '#4F9A5C', use: { en: 'Resolved, in session, in court', id: 'Resolved, sedang praktik, bola masuk' } },
+  { name: { en: 'Amber', id: 'Kuning' }, hex: '#C9962F', use: { en: 'Pending, starting soon', id: 'Pending, segera mulai' } },
 ]
 
 const DECISIONS: { k: T; v: T; link?: { href: string; label: string } }[] = [
