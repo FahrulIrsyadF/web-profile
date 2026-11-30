@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 84 492 268" fill="none" stroke="#7c2a33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Janji kelingking, garis sketsa terputus-putus seperti referensi.
+       Benang digambar terpisah (inline di halaman, viewBox sama) agar bisa dianimasikan.
+       Ujung benang: kelingking kiri ≈ (82 134), kanan ≈ (410 134). -->
+
+  <!-- ===== tangan kiri: hanya garis ===== -->
+  <path d="M40 148C38 138 38 127 42 120C45 115 49 112 52 113C55 114 55 118 53 121"/>
+  <path d="M49 128L50 143M56 126C57 133 58 141 59 149M63 131L64 146"/>
+  <path d="M56 123C61 123 67 125 72 129"/>
+  <path d="M74 136C76 127 78 118 81 112C82 109 86 109 87 112C87 119 84 127 82 134"/>
+  <path d="M81 144C78 152 75 158 72 163M70 168C67 173 65 177 63 181M61 186C58 193 56 198 55 203"/>
+  <path d="M39 152C40 158 41 163 43 167M43 171C40 175 36 179 33 183"/>
+  <path d="M10 160C16 166 22 172 28 178"/>
+  <path d="M35 191C39 206 43 222 47 237M20 194C16 204 13 214 10 223"/>
+  <path d="M55 213C59 225 62 238 62 250M61 258C59 268 55 277 50 285"/>
+  <path d="M63 200C70 210 75 222 75 236M75 244C75 254 74 264 72 273M70 280C67 290 63 299 58 307"/>
+  <path d="M0 283C6 293 13 302 20 310C26 316 31 320 37 322M42 321C46 320 49 319 52 317"/>
+
+  <!-- ===== tangan kanan: cermin tangan kiri, lengan kemeja panjang marun ===== -->
+  <path d="M434 205C443 199 453 192 463 185L470 197C478 214 486 228 492 238V286C482 302 470 320 456 322C446 322 441 314 440 300C440 280 440 262 438 246C437 232 436 218 434 205Z" fill="#8c1c2e" stroke="none"/>
+  <!-- manset -->
+  <path d="M434 205C443 199 453 192 463 185L469 200C458 207 447 214 436 220Z" fill="#6c1322" stroke="none"/>
+  <path d="M436 220C446 214 457 207 469 200" stroke="#e9b7bd" stroke-width="1.4"/>
+  <circle cx="461" cy="208" r="2" fill="#fbe3e1" stroke="none"/>
+  <path d="M450 248C454 268 455 290 453 308M468 240C473 258 478 276 482 292" stroke="#b44a5a" stroke-width="1.3"/>
+  <path d="M436 238C434 262 434 288 436 308" stroke-width="1.6"/>
+  <g transform="translate(492 0) scale(-1 1)">
+    <path d="M40 148C38 138 38 127 42 120C45 115 49 112 52 113C55 114 55 118 53 121"/>
+    <path d="M49 128L50 143M56 126C57 133 58 141 59 149M63 131L64 146"/>
+    <path d="M56 123C61 123 67 125 72 129"/>
+    <path d="M74 136C76 127 78 118 81 112C82 109 86 109 87 112C87 119 84 127 82 134"/>
+    <path d="M81 144C78 152 75 158 72 163M70 168C67 173 65 177 63 181M61 186C58 193 56 198 55 202"/>
+    <path d="M39 152C40 158 41 163 43 167M43 171C40 175 36 179 33 183"/>
+  </g>
+</svg>

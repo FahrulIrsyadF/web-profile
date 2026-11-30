@@ -1,0 +1,83 @@
+:root {
+  /* Warna: lihat src/lib/palettes.js (disuntikkan per data-palette) */
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-hand: 'Caveat', cursive;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-arabic: 'Amiri', serif;
+
+  /* Tekstur kertas dari SVG noise — aset tanpa file gambar */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .22 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* benang merah: default semua palet; palet bisa menimpa (mis. marun agar tetap terlihat) */
+  --thread: #b0122c; --thread-twist: #ff8f9c; --thread-glow: #ff3b55; --thread-glow-rgb: 255 59 85; --thread-tip: #ffd9de; --thread-glow-op: .16;
+
+  --metal-foil: linear-gradient(110deg, var(--metal-dark) 0%, var(--metal-mid) 16%, var(--metal-light) 28%, var(--metal-bright) 40%, var(--metal-deep) 52%, var(--metal-soft) 66%, var(--metal-light) 74%, var(--metal-deep) 86%, var(--metal-dark) 100%);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--base-950);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+button { font: inherit; }
+img { display: block; }
+
+.velvet {
+  background:
+    var(--grain-light),
+    radial-gradient(120% 80% at 50% 28%, var(--base-700) 0%, var(--base-900) 52%, var(--base-950) 100%);
+}
+.paper {
+  background-color: var(--ivory);
+  background-image: var(--grain);
+}
+.gold-dust {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+.back-btn {
+  position: fixed; top: max(14px, env(safe-area-inset-top)); left: 14px; z-index: 100;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 999px;
+  border: 1px solid rgb(var(--metal-pale-rgb) / .35);
+  background: rgb(var(--base-950-rgb) / .55); color: var(--metal-pale);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  font-size: 12px; letter-spacing: .08em; text-decoration: none;
+}
+
+.eyebrow {
+  font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+  letter-spacing: .32em; text-transform: uppercase;
+}
+.foil-text {
+  background: var(--metal-foil);
+  background-size: 260% 100%;
+  background-position: calc(50% + var(--nx, 0) * 45%) 50%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+.btn-gold {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 26px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--metal-foil); background-size: 220% 100%;
+  color: var(--base-900); font-weight: 700; font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+  box-shadow: 0 10px 30px -8px rgb(var(--metal-bright-rgb) / .55), inset 0 1px 0 rgba(255,255,255,.5);
+  text-decoration: none;
+  transition: background-position .8s ease;
+}
+.btn-gold:hover { background-position: 100% 0; }
+.btn-ghost {
+  padding: 10px 20px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgb(var(--metal-pale-rgb) / .45); background: transparent; color: var(--metal-pale);
+  font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+}

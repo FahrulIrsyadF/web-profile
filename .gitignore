@@ -1,0 +1,6 @@
+node_modules
+dist
+# secrets never go in .env (it only holds the public site URL); use .env.local
+*.local
+.DS_Store
+Thumbs.db

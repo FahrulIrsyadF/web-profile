@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 230" fill="none" stroke="#7c2a33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="fl">
+      <ellipse cx="0" cy="-4.2" rx="2.9" ry="3.6" fill="#f3c9c9"/>
+      <ellipse cx="0" cy="-4.2" rx="2.9" ry="3.6" fill="#f3c9c9" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-4.2" rx="2.9" ry="3.6" fill="#f3c9c9" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-4.2" rx="2.9" ry="3.6" fill="#f3c9c9" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-4.2" rx="2.9" ry="3.6" fill="#f3c9c9" transform="rotate(288)"/>
+      <circle r="1.6" fill="#7c2a33" stroke="none"/>
+    </g>
+    <path id="leaf" d="M0 0C3-4 9-4 11 0C9 4 3 4 0 0Z" fill="#fbf5ec"/>
+  </defs>
+
+  <!-- dinding dalam jendela -->
+  <rect x="50" y="46" width="120" height="136" fill="#f8e6e3" stroke="none"/>
+
+  <!-- tirai kiri & kanan diikat -->
+  <path d="M50 46h30c-4 30-14 56-10 92 2 16-8 30-20 44z" fill="#f6d6d6"/>
+  <path d="M60 50c-2 30-4 60-2 86M70 50c-4 30-8 56-6 84" stroke-width="1.1"/>
+  <path d="M52 134q10 6 20 0" stroke-width="2"/>
+  <path d="M170 46h-30c4 30 14 56 10 92-2 16 8 30 20 44z" fill="#f6d6d6"/>
+  <path d="M160 50c2 30 4 60 2 86M150 50c4 30 8 56 6 84" stroke-width="1.1"/>
+  <path d="M168 134q-10 6-20 0" stroke-width="2"/>
+
+  <!-- tubuh -->
+  <path d="M66 184c4-22 20-36 44-38 24 2 40 16 44 38z" fill="#fff4f2"/>
+  <path d="M84 168c4 6 6 10 6 16M136 168c-4 6-6 10-6 16" stroke-width="1.2"/>
+
+  <!-- kepala dengan kerudung, miring ke tangan -->
+  <g transform="rotate(-8 110 140)">
+    <!-- kerudung -->
+    <path d="M80 112c-4-30 8-50 30-50s34 20 30 50c6 14 10 24 12 36q-42 16-84 0c2-12 6-22 12-36z" fill="#fffaf5"/>
+    <path d="M86 132q24 22 48 0" stroke-width="1.3"/>
+    <path d="M82 150q28 12 56 0" stroke-width="1.1"/>
+    <!-- wajah -->
+    <ellipse cx="110" cy="106" rx="22" ry="25" fill="#fdeee6"/>
+    <path d="M89 96q21-16 42 0" stroke-width="1.3"/>
+    <!-- bunga di kerudung -->
+    <use href="#leaf" transform="translate(138 82) rotate(-60)"/>
+    <use href="#leaf" transform="translate(140 92) rotate(10)"/>
+    <use href="#fl" transform="translate(135 84) scale(1.35)"/>
+    <use href="#fl" transform="translate(141 95) scale(1)"/>
+    <!-- mata terpejam bahagia + bulu mata -->
+    <path d="M98 108q4 3 8 0M114 108q4 3 8 0" stroke-width="1.6"/>
+    <path d="M98 108l-2 1.5M122 108l2 1.5" stroke-width="1.2"/>
+    <ellipse cx="97" cy="115" rx="4.2" ry="2.4" fill="#f2b6b6" stroke="none"/>
+    <ellipse cx="123" cy="115" rx="4.2" ry="2.4" fill="#f2b6b6" stroke="none"/>
+    <path d="M105 118q5 5 10 0" stroke-width="1.6"/>
+  </g>
+
+  <!-- lengan & tangan menopang dagu (kiri) -->
+  <path d="M84 184c-1-18-3-32-4-48l-15-4c-4 16-8 34-10 52z" fill="#fff4f2"/>
+  <path d="M82 140q-8 2-16-4" stroke-width="1.2"/>
+  <path d="M89 136c5-9 0-19-9-19-9-1-14 8-11 16 2 6 15 9 20 3z" fill="#fdeee6"/>
+  <path d="M85 124q-5-3-10 1M86 130q-5-3-11 1" stroke-width="1.2"/>
+
+  <!-- ambang -->
+  <rect x="36" y="180" width="148" height="9" rx="2" fill="#fffaf5"/>
+  <path d="M44 189v6h132v-6" fill="#f8e6e3"/>
+
+  <!-- bingkai persegi + mahkota -->
+  <rect x="44" y="40" width="132" height="142" stroke-width="2.4"/>
+  <rect x="50" y="46" width="120" height="136" stroke-width="1.3"/>
+  <path d="M38 40h144l-6-8H44z" fill="#fffaf5" stroke-width="2"/>
+  <path d="M96 32c0-8 6-12 14-14 8 2 14 6 14 14" fill="#fffaf5" stroke-width="1.8"/>
+  <path d="M110 30s-5-3-6-6c-.6-2 .6-3.8 2.6-3.8 1.4 0 2.6.8 3.4 2 .8-1.2 2-2 3.4-2 2 0 3.2 1.8 2.6 3.8-1 3-6 6-6 6z" fill="#8c1c2e" stroke-width="1.2"/>
+  <path d="M84 30l4-4 4 4M128 30l4-4 4 4" stroke-width="1.3"/>
+
+  <!-- bunga merambat (kanan bawah) -->
+  <path d="M160 182c4 10 2 22-4 32M154 184c-4 8-4 16 0 24" stroke-width="1.3"/>
+  <use href="#leaf" transform="translate(162 196) rotate(30)"/>
+  <use href="#leaf" transform="translate(158 206) rotate(160)"/>
+  <use href="#leaf" transform="translate(154 196) rotate(210)"/>
+  <use href="#leaf" transform="translate(172 178) rotate(-20)"/>
+  <use href="#leaf" transform="translate(138 176) rotate(200)"/>
+  <use href="#fl" transform="translate(164 176) scale(1.1)"/>
+  <use href="#fl" transform="translate(152 172)"/>
+  <use href="#fl" transform="translate(156 184) scale(.95)"/>
+  <use href="#fl" transform="translate(144 182) scale(.85)"/>
+  <use href="#fl" transform="translate(158 198) scale(.8)"/>
+  <use href="#fl" transform="translate(154 214) scale(.75)"/>
+  <use href="#fl" transform="translate(168 188) scale(.8)"/>
+
+  <path d="M190 64l-4 6M196 76l-7 2M180 58l-1 7" stroke-width="1.4"/>
+</svg>

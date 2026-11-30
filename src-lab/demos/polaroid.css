@@ -1,0 +1,72 @@
+.pol-page {
+  position: relative; min-height: 100vh; overflow: hidden;
+  padding: 72px 16px 36px;
+  background-color: var(--paper-lo);
+  background-image:
+    var(--grain),
+    radial-gradient(120% 70% at 50% 40%, var(--paper) 0%, var(--paper-lo) 70%, var(--paper-deep) 100%);
+}
+.pol-sprig { position: absolute; width: 100px; right: -14px; top: 40px; color: var(--metal); opacity: .55; transform: rotate(200deg); pointer-events: none; }
+
+.pol-head { position: relative; text-align: center; margin-bottom: 18px; }
+.pol-head .eyebrow { margin: 0; color: var(--accent); }
+.pol-head h1 { margin: 8px 0 6px; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 10vw, 46px); color: var(--base-800); }
+.pol-head p:last-child { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 17px; color: var(--muted); }
+
+.pol-board {
+  position: relative;
+  width: min(100%, 420px);
+  height: clamp(520px, 72vh, 760px);
+  margin: 0 auto;
+}
+
+.pol {
+  --pw: min(46vw, 190px);
+  position: absolute; left: 0; top: 0; margin: 0;
+  width: var(--pw);
+  aspect-ratio: 0.84;
+  border-radius: 3px;
+  box-shadow: 0 14px 22px -10px rgba(0, 0, 0, .45);
+  cursor: grab;
+  touch-action: none;
+  user-select: none; -webkit-user-select: none;
+}
+.pol:active { cursor: grabbing; }
+.pol-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.pol-face {
+  position: absolute; inset: 0; border-radius: 3px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background-color: var(--paper-hi); background-image: var(--grain);
+}
+.pol-front { padding: 8% 8% 0; display: flex; flex-direction: column; }
+.pol-front img {
+  width: 100%; aspect-ratio: 1; object-fit: cover;
+  filter: sepia(.12) saturate(.92) contrast(1.04);
+  pointer-events: none;
+}
+.pol-front figcaption {
+  flex: 1; display: grid; place-items: center;
+  font-family: var(--font-hand); font-size: clamp(18px, 5vw, 22px); color: var(--ink-soft);
+}
+.pol-back {
+  transform: rotateY(180deg);
+  padding: 14% 12%;
+  display: flex; flex-direction: column; justify-content: center; text-align: left;
+  background-image: var(--grain), repeating-linear-gradient(180deg, transparent 0 21px, rgb(var(--accent-rgb) / .22) 21px 22px);
+}
+.pol-note { margin: 0; font-family: var(--font-hand); font-size: clamp(17px, 4.8vw, 21px); line-height: 22px; color: #1b3a5c; }
+.pol-date { margin: 10px 0 0; font-family: var(--font-hand); font-size: 15px; color: var(--muted); }
+.pol-sign { margin: 8px 0 0; text-align: right; font-family: var(--font-script); font-size: 22px; color: var(--base-800); }
+
+.pol-tape {
+  position: absolute; z-index: 2; left: 50%; top: -10px;
+  width: 64px; height: 20px; margin-left: -32px;
+  opacity: .85;
+  clip-path: polygon(0 10%, 6% 0, 12% 12%, 18% 0, 82% 0, 88% 12%, 94% 0, 100% 10%, 100% 90%, 94% 100%, 88% 88%, 82% 100%, 18% 100%, 12% 88%, 6% 100%, 0 90%);
+  pointer-events: none;
+}
+.pol-tape-0 { background: repeating-linear-gradient(45deg, rgb(var(--accent-rgb) / .55) 0 6px, rgb(var(--accent-soft-rgb) / .45) 6px 12px); transform: rotate(-6deg); }
+.pol-tape-1 { background: rgb(var(--metal-bright-rgb) / .5); transform: rotate(4deg); }
+.pol-tape-2 { background: repeating-linear-gradient(90deg, rgb(var(--ivory-rgb) / .7) 0 4px, rgb(var(--metal-rgb) / .45) 4px 8px); transform: rotate(-2deg); }
+
+.pol-actions { position: relative; display: flex; justify-content: center; margin-top: 18px; }

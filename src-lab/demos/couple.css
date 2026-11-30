@@ -1,0 +1,118 @@
+.cp-page { position: relative; overflow-x: hidden; }
+
+/* ---------- benang emas ---------- */
+.thread {
+  position: absolute; left: 0; top: 0; width: 100%;
+  z-index: 1; pointer-events: none; overflow: visible;
+}
+.thread path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.thread-line { stroke: var(--thread); stroke-width: 2.2; }
+.thread-twist { stroke: var(--thread-twist); stroke-width: .9; stroke-dasharray: 2.5 3.5; opacity: .75; }
+/* cahaya tanpa filter blur (blur di SVG setinggi halaman berat di HP) */
+.thread-glow { stroke: var(--thread-glow); stroke-width: 5.5; opacity: var(--thread-glow-op); }
+.thread-tip {
+  position: absolute; left: 0; top: 0; z-index: 3;
+  width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+  background: radial-gradient(circle, var(--thread-tip) 0 25%, var(--thread) 55%, transparent 72%);
+  box-shadow: 0 0 14px 4px rgb(var(--thread-glow-rgb) / .45);
+  pointer-events: none; opacity: 0;
+}
+
+/* ---------- sambungan antar-section ---------- */
+.cp-couple, .cp-next { position: relative; }
+.seam {
+  position: absolute; left: 0; right: 0;
+  pointer-events: none;
+}
+.seam svg { display: block; width: 100%; height: 100%; }
+.seam-top { bottom: calc(100% - 1px); }
+.seam-torn { filter: drop-shadow(0 -3px 4px rgba(0, 0, 0, .25)); }
+.seam-dots { position: absolute; left: 0; right: 0; display: flex; justify-content: space-around; transform: translateY(-50%); }
+.seam-dots span { width: 5px; height: 5px; border-radius: 50%; background: var(--metal-bright); box-shadow: 0 0 6px rgb(var(--metal-pale-rgb) / .7); }
+
+.seam-sprig { position: absolute; z-index: 2; width: 100px; color: var(--metal); pointer-events: none; }
+.seam-sprig svg { width: 100%; height: auto; }
+.seam-sprig-l { left: -8px; top: -96px; transform: rotate(28deg); }
+.seam-sprig-r { right: -8px; top: -100px; transform: rotate(-150deg) scaleX(-1); color: var(--metal-pale); }
+
+/* ---------- intro (gelap) ---------- */
+.cp-intro {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 90px 16px 120px; text-align: center; color: var(--ivory);
+}
+.cp-intro-inner { position: relative; z-index: 2; }
+.cp-intro .eyebrow, .cp-next .eyebrow { color: var(--accent-soft); margin: 0; }
+.cp-intro h1 { margin: 12px 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 11vw, 54px); line-height: 1.1; }
+.cp-intro-sub { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 18px; color: rgb(var(--ivory-rgb) / .65); }
+
+/* ---------- mempelai (terang) ---------- */
+.cp-couple {
+  padding: 70px 18px 90px;
+  background-color: var(--paper);
+  background-image: var(--grain), radial-gradient(100% 40% at 50% 0%, var(--paper-hi), transparent);
+}
+.cp-head { position: relative; z-index: 2; max-width: 340px; margin: 0 auto 46px; text-align: center; }
+.cp-head .eyebrow { color: var(--accent); margin: 0; }
+.cp-head h2 { margin: 10px 0; font-family: var(--font-display); font-weight: 400; font-size: 26px; color: var(--base-800); }
+.cp-head p:last-child { margin: 0; font-family: var(--font-serif); font-size: 18px; line-height: 1.5; color: var(--muted); }
+
+.person { position: relative; z-index: 2; max-width: 420px; margin: 0 auto; }
+.arch-wrap { position: relative; width: 64%; aspect-ratio: 0.72; }
+.person-right .arch-wrap { margin-left: auto; }
+.arch {
+  position: absolute; inset: 0;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  background: var(--paper-lo);
+  box-shadow: 0 30px 40px -24px rgb(var(--ink-rgb) / .55);
+}
+.arch img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.08) saturate(.95); transform-origin: 50% 60%; }
+.arch-frame {
+  position: absolute; inset: 0;
+  border: 1.5px solid var(--metal);
+  border-radius: 999px 999px 0 0;
+}
+
+.person-text { position: relative; margin-top: -58px; }
+.person-left .person-text { text-align: right; padding-left: 26%; }
+.person-right .person-text { text-align: left; padding-right: 26%; }
+.person-nick { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 2px 0 var(--paper)) drop-shadow(0 -2px 0 var(--paper)); }
+.person-text .eyebrow { margin: -10px 0 6px; color: var(--metal); font-size: 10px; }
+.person-full { margin: 0 0 8px; font-family: var(--font-display); font-size: 18px; line-height: 1.3; color: var(--ink); }
+.person-parents { margin: 0; display: grid; font-family: var(--font-serif); font-size: 17px; line-height: 1.4; color: var(--muted); }
+.person-parents span:first-child { font-style: italic; }
+.person-ig {
+  display: inline-block; margin-top: 12px; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid rgb(var(--base-800-rgb) / .3);
+  font-size: 12px; letter-spacing: .06em; color: var(--base-800); text-decoration: none;
+}
+
+.cp-amp { position: relative; z-index: 2; width: 110px; height: 110px; margin: 40px auto; display: grid; place-items: center; }
+.cp-amp-glyph {
+  --nx: .2;
+  font-family: var(--font-script); font-size: 96px; line-height: 1;
+  filter: drop-shadow(0 2px 1px rgb(var(--shade-rgb) / .35));
+  padding: 0 10px;
+}
+.cp-amp-ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgb(var(--metal-rgb) / .55); }
+.cp-amp-ring-2 { inset: 12px; border-style: dashed; border-color: rgb(var(--metal-rgb) / .4); }
+.cp-tail { height: 40px; }
+
+/* ---------- section berikutnya (gelap) ---------- */
+.cp-next {
+  min-height: 90vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 100px 16px; text-align: center; color: var(--ivory);
+  background: var(--grain-light), linear-gradient(180deg, var(--base-900) 0%, var(--base-950) 100%);
+}
+.cp-next-inner { position: relative; z-index: 2; max-width: 320px; }
+.cp-next h2 { margin: 12px 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 10vw, 48px); }
+.cp-next p:last-child { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 18px; color: rgb(var(--ivory-rgb) / .65); }
+
+/* ---------- ornamen mawar ---------- */
+.seam-vine { position: absolute; left: 0; width: 100%; height: auto; top: -30px; z-index: 2; color: var(--metal); }
+.seam-vine-dark { top: -28px; color: var(--metal-pale); opacity: .85; }
+.arch-corner { position: absolute; z-index: 1; width: 46%; bottom: -22px; color: var(--metal); }
+.arch-corner-left { left: -22px; transform: rotate(270deg); }
+.arch-corner-right { right: -22px; transform: rotate(180deg); }
