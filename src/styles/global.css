@@ -840,6 +840,14 @@ main {
   color: var(--accent);
   letter-spacing: -0.02em;
 }
+/* The second question: same reveal, quieter, so the form joke still leads. */
+.contact-big .contact-or {
+  margin-top: 0.5em;
+  font-size: max(0.4em, 20px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--mute);
+}
 .work-intro {
   max-width: 34em;
   margin-top: 32px;

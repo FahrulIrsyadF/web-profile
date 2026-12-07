@@ -75,6 +75,12 @@ export function Contact() {
             <span className="serif">{t({ en: 'wants', id: 'bikin malas' })}</span> {t({ en: 'to fill in?', id: 'diisi?' })}
           </span>
         </span>
+        <span className="line contact-or">
+          <span>
+            {t({ en: 'Or a', id: 'Atau ada' })} <span className="serif">{t({ en: 'website design', id: 'desain website' })}</span>{' '}
+            {t({ en: 'you want brought to life?', id: 'yang ingin kamu wujudkan?' })}
+          </span>
+        </span>
       </h3>
 
       <div className="contact-mail">
