@@ -10,11 +10,11 @@ import { useLang, useT } from '../lib/i18n'
 const statement = {
   en: [
     'Most of my work happens where mistakes are expensive. A cashier charging a patient twice. A cart that disagrees with its own total. A support agent opening a ticket they should never have seen.',
-    'I turn designs into components, wire them to real APIs, and spend the extra hours on the error states nobody puts in the mockup.',
+    'Given a Figma file, I build it down to the spacing, the hover states and the small screens. Without one, I shape the UI from the client, the BA and QA notes and a lot of good references, so it still looks designed. The extra hours go to the error states nobody puts in the mockup.',
   ],
   id: [
     'Kebanyakan sistem yang saya kerjakan adalah sistem yang tidak boleh salah. Kasir yang tidak sengaja menagih pasien dua kali, keranjang belanja yang totalnya meleset, atau agen layanan pelanggan yang bisa membuka tiket di luar wewenangnya.',
-    'Saya mengubah desain jadi komponen yang benar-benar jalan, menyambungkannya ke API sungguhan, lalu menyisihkan waktu lebih untuk kasus error yang biasanya terlewat waktu mendesain.',
+    'Kalau ada desain Figma, saya wujudkan sampai ke spacing, state hover, dan versi layar kecilnya. Kalau belum ada, saya susun dari kebutuhan klien, masukan tim BA dan QA, plus banyak referensi, supaya tetap enak dilihat. Sisa waktunya saya pakai untuk kasus error yang tidak pernah ada di mockup.',
   ],
 }
 

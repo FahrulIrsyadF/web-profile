@@ -72,8 +72,8 @@ export function Lab() {
         </h3>
         <p className="lab-lede">
           {t({
-            en: 'An animated invitation engine, built in my spare time. Every envelope, wax seal, sprig and stamp is drawn in code: SVG, CSS and canvas, no image files. The couple, dates, places and bank accounts in it are made up.',
-            id: 'Sistem undangan digital beranimasi yang saya kerjakan di waktu luang. Semua amplop, segel lilin, ranting, dan perangkonya digambar langsung lewat kode (SVG, CSS, dan canvas) tanpa satu pun file gambar. Nama pasangan, tanggal, tempat, dan nomor rekening di dalamnya hanya fiktif.',
+            en: 'An animated invitation engine, built in my spare time, and where I chase motion, type and small interactions with no brief to hold me back. Every envelope, wax seal, sprig and stamp is drawn in code: SVG, CSS and canvas, no image files. The couple, dates, places and bank accounts in it are made up.',
+            id: 'Sistem undangan digital beranimasi yang saya kerjakan di waktu luang, sekaligus tempat saya bebas bereksperimen dengan animasi, tipografi, dan interaksi kecil tanpa dibatasi brief. Semua amplop, segel lilin, ranting, dan perangkonya digambar langsung lewat kode (SVG, CSS, dan canvas) tanpa satu pun file gambar. Nama pasangan, tanggal, tempat, dan nomor rekening di dalamnya hanya fiktif.',
           })}
         </p>
       </div>

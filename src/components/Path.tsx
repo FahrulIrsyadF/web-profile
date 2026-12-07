@@ -72,7 +72,7 @@ export function Path() {
       <div className="path-pin">
         <p className="path-lede">
           {t({ en: 'Five teams, four cities,', id: 'Lima tim, empat kota,' })} <span className="serif">{t({ en: 'one', id: 'satu' })}</span>{' '}
-          {t({ en: 'habit: leaving the forms better than I found them.', id: 'kebiasaan: setiap form yang saya pegang harus lebih rapi daripada sebelumnya.' })}
+          {t({ en: 'habit: leaving every screen, forms included, better than I found it.', id: 'kebiasaan: setiap tampilan yang saya pegang, termasuk form-nya, harus lebih rapi daripada sebelumnya.' })}
         </p>
         {/* Takes whatever height the lede leaves, so short screens never stack cards on the lede. */}
         <div className="path-stage">

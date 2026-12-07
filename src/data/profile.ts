@@ -128,6 +128,13 @@ export const cases: CaseStudy[] = [
     },
     points: [
       {
+        k: { en: 'Interface', id: 'Tampilan' },
+        v: {
+          en: 'No Figma file here: the screens were shaped from client requests, business analysts relaying what users needed, and QA feedback on every round.',
+          id: 'Tanpa desain Figma: tampilannya saya susun dari permintaan klien, masukan tim business analyst yang berhubungan langsung dengan user, dan hasil tes tim QA di setiap putaran.',
+        },
+      },
+      {
         k: { en: 'Live data', id: 'Data live' },
         v: {
           en: 'REST-backed ticket queues with status transitions: Open, Pending, Escalated, Resolved.',
@@ -166,8 +173,8 @@ export const cases: CaseStudy[] = [
       {
         k: { en: 'Catalog', id: 'Katalog' },
         v: {
-          en: 'Responsive product display with slideshows and detailed catalog views.',
-          id: 'Tampilan produk yang responsif, lengkap dengan slideshow gambar dan halaman katalog yang detail.',
+          en: 'Built from the UI/UX team’s Figma designs: responsive product pages, slideshows and detailed catalog views.',
+          id: 'Dibangun dari desain Figma tim UI/UX: halaman produk yang responsif, slideshow gambar, dan katalog yang detail.',
         },
       },
       {
@@ -231,8 +238,8 @@ export const roles: Role[] = [
     end: 2023 + 8 / 12,
     label: { en: 'Dec 2022 – Sep 2023', id: 'Des 2022 – Sep 2023' },
     note: {
-      en: 'Isitaman.com: catalog, cart, checkout, payments and reviews.',
-      id: 'Isitaman.com: katalog, keranjang, checkout, pembayaran, dan ulasan.',
+      en: 'Isitaman.com from Figma designs: catalog, cart, checkout, payments and reviews.',
+      id: 'Isitaman.com dari desain Figma: katalog, keranjang, checkout, pembayaran, dan ulasan.',
     },
   },
   {
@@ -243,8 +250,8 @@ export const roles: Role[] = [
     end: 2025 + 3 / 12,
     label: 'Feb 2024 – Apr 2025',
     note: {
-      en: 'Omnichannel ticketing UI and role-based access management.',
-      id: 'Antarmuka ticketing omnichannel dan manajemen hak akses berdasarkan peran pengguna.',
+      en: 'Omnichannel ticketing UI shaped with the client, BA and QA, plus role-based access management.',
+      id: 'Antarmuka ticketing omnichannel yang disusun bareng klien, BA, dan QA, plus manajemen hak akses berdasarkan peran.',
     },
   },
   {
@@ -325,16 +332,17 @@ export const archive: { name: T; org: string; year: string; tags: T; note: T }[]
 ]
 
 export const toolkit: { group: T; items: T[] }[] = [
-  { group: { en: 'Daily', id: 'Harian' }, items: ['React', 'Next.js', 'TypeScript', 'JavaScript ES6+', 'Tailwind CSS', 'HTML & CSS'] },
+  { group: { en: 'Daily', id: 'Harian' }, items: ['React', 'Next.js', 'TypeScript', 'JavaScript ES6+', 'Tailwind CSS', 'HTML & CSS', 'Figma'] },
   {
     group: { en: 'Practice', id: 'Praktik' },
     items: [
-      { en: 'Design to components', id: 'Desain menjadi komponen' },
+      { en: 'Figma to code', id: 'Figma ke kode' },
+      { en: 'Responsive layout', id: 'Layout responsif' },
+      { en: 'Animation & micro-interactions', id: 'Animasi & micro-interaction' },
       { en: 'REST API integration', id: 'Integrasi REST API' },
       'State management',
       { en: 'Multi-step forms', id: 'Form multi-langkah' },
       { en: 'Error & edge cases', id: 'Error & edge case' },
-      { en: 'Responsive layout', id: 'Layout responsif' },
     ],
   },
   {
