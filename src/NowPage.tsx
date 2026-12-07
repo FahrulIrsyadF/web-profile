@@ -55,7 +55,7 @@ function NowContent() {
         <p className="now-lede">
           {t({
             en: 'What I am spending my hours on at the moment. Less polished than the rest of the site, and updated whenever something changes.',
-            id: 'Hal-hal yang sedang menyita waktu saya akhir-akhir ini. Sedikit lebih santai dibanding bagian lain situs ini, dan akan saya perbarui setiap kali ada yang berubah.',
+            id: 'Hal-hal yang lagi menyita waktu saya belakangan ini. Lebih santai dari bagian lain situs ini, dan saya perbarui setiap kali ada yang berubah.',
           })}
         </p>
       </section>

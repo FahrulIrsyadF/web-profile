@@ -9,7 +9,7 @@ export function Archive() {
       <SectionHead
         index="05"
         label={t({ en: 'Archive', id: 'Arsip' })}
-        note={t({ en: 'Earlier, smaller, still counted', id: 'Proyek awal yang lebih kecil, tapi tetap berarti' })}
+        note={t({ en: 'Earlier, smaller, still counted', id: 'Proyek-proyek awal, kecil tapi tetap dihitung' })}
       />
       <ol className="arch-list">
         {archive.map((a, i) => (

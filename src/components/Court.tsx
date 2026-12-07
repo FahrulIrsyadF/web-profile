@@ -98,7 +98,7 @@ export function Court() {
     const loc = pt.matrixTransform(svg.getScreenCTM()!.inverse())
     const target = unmap(loc.x, loc.y)
     if (target.y > NET) {
-      setMsg(t({ en: 'That is your own side. Aim past the net.', id: 'Itu masih area kamu sendiri. Arahkan bolanya melewati net.' }))
+      setMsg(t({ en: 'That is your own side. Aim past the net.', id: 'Itu masih di area kamu sendiri. Pukul ke seberang net.' }))
       return
     }
     const d = dist(you, target)
@@ -106,7 +106,7 @@ export function Court() {
     setMark(target)
     setPhase('flying')
     fly(you, target, () => {
-      if (!inCourt(target)) return endRally('them', t({ en: `Long. ${d.toFixed(2)} m and just past the line.`, id: `Terlalu panjang. ${d.toFixed(2)} m, sedikit melewati garis.` }))
+      if (!inCourt(target)) return endRally('them', t({ en: `Long. ${d.toFixed(2)} m and just past the line.`, id: `Kepanjangan. ${d.toFixed(2)} m, tipis lewat dari garis.` }))
       const r = rally + 1
       setRally(r)
       if (r > best) {
@@ -114,7 +114,7 @@ export function Court() {
         writeStore('court-best', String(r))
       }
       setThem(target)
-      setMsg(r > 2 ? t({ en: `Rally ${r}. Keep it going.`, id: `Rally ${r}. Pertahankan!` }) : t({ en: 'In. Here it comes back.', id: 'Masuk. Bolanya kembali ke kamu.' }))
+      setMsg(r > 2 ? t({ en: `Rally ${r}. Keep it going.`, id: `Rally ${r}. Lanjut terus!` }) : t({ en: 'In. Here it comes back.', id: 'Masuk! Siap-siap, bolanya balik.' }))
       setPhase('return')
       // The other side returns somewhere on your half, now and then hitting it out.
       window.setTimeout(() => {
@@ -124,7 +124,7 @@ export function Court() {
           : { x: rand(SIDE + 0.2, W - SIDE - 0.2), y: rand(NET + SSL - 0.6, L - 0.4) }
         fly(target, back, () => {
           setMark(back)
-          if (out) return endRally('you', t({ en: 'Their return went wide. Point to you.', id: 'Pengembalian lawan melebar keluar. Poin untuk kamu.' }))
+          if (out) return endRally('you', t({ en: 'Their return went wide. Point to you.', id: 'Pukulan lawan keluar. Poin buat kamu.' }))
           setYou(back)
           setPhase('ready')
         })
@@ -158,16 +158,16 @@ export function Court() {
 
   return (
     <section id="court" className="section court">
-      <SectionHead index="07" label={t({ en: 'Off court', id: 'Lapangan' })} note={t({ en: 'Badminton, when the schedule allows', id: 'Badminton, kalau jadwalnya memungkinkan' })} />
+      <SectionHead index="07" label={t({ en: 'Off court', id: 'Lapangan' })} note={t({ en: 'Badminton, when the schedule allows', id: 'Badminton, kalau sempat' })} />
       <div className="court-grid">
         <div className="court-info">
           <h3 className="court-title">
-            {t({ en: 'Away from the keyboard,', id: 'Jauh dari keyboard, saya main' })} <span className="serif">badminton.</span>
+            {t({ en: 'Away from the keyboard,', id: 'Kalau lagi senggang, larinya ke' })} <span className="serif">badminton.</span>
           </h3>
           <p className="court-lede">
             {t({
               en: 'Not as often as I would like, honestly. So here is a court you can play on instead. It is drawn to scale, 13.40 by 6.10 metres, and the other side always returns.',
-              id: 'Sejujurnya, tidak sesering yang saya inginkan. Jadi sebagai gantinya, ini lapangan yang bisa kamu mainkan. Ukurannya sesuai skala asli, 13,40 × 6,10 meter, dan lawanmu selalu mengembalikan bola.',
+              id: 'Sayangnya tidak sesering yang saya mau. Jadi, silakan main di lapangan ini dulu. Ukurannya sesuai aslinya, 13,40 × 6,10 meter, dan lawanmu tidak pernah gagal mengembalikan pukulan.',
             })}
           </p>
           <div className="court-stats">

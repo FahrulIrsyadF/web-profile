@@ -25,7 +25,7 @@ const FONTS: { name: string; family: string; by: T; role: T; sample: T; italic?:
     family: 'var(--sans)',
     by: { en: 'by Vercel · SIL OFL', id: 'oleh Vercel · SIL OFL' },
     role: { en: 'Everything you read', id: 'Untuk semua teks yang kamu baca' },
-    sample: { en: 'The ruler is the menu.', id: 'Penggaris ini adalah menunya.' },
+    sample: { en: 'The ruler is the menu.', id: 'Penggaris ini menunya.' },
     variable: true,
   },
   {
@@ -65,17 +65,17 @@ const DECISIONS: { k: T; v: T; link?: { href: string; label: string } }[] = [
     link: { href: 'https://getartcraft.com/apps/figcraft', label: 'FigCraft' },
   },
   {
-    k: { en: 'Show, do not screenshot', id: 'Tunjukkan, bukan sekadar screenshot' },
+    k: { en: 'Show, do not screenshot', id: 'Bisa dicoba, bukan cuma screenshot' },
     v: {
       en: 'Client code stays with clients. So each case study rebuilds its hardest part as a small working demo with made-up data, and you get to break it yourself.',
-      id: 'Kode milik klien tetap menjadi milik klien. Karena itu, setiap studi kasus membangun ulang bagian tersulitnya dalam bentuk demo kecil dengan data contoh, supaya kamu bisa mencobanya sendiri, bahkan mencoba merusaknya.',
+      id: 'Kode klien tidak bisa saya bagikan. Karena itu, setiap studi kasus membangun ulang bagian tersulitnya dalam bentuk demo kecil dengan data contoh, supaya kamu bisa mencobanya sendiri, bahkan mencoba merusaknya.',
     },
   },
   {
-    k: { en: 'Smooth on wheel, native on touch', id: 'Halus di mouse, bawaan di layar sentuh' },
+    k: { en: 'Smooth on wheel, native on touch', id: 'Mulus di mouse, apa adanya di layar sentuh' },
     v: {
       en: 'Lenis eases mouse wheels and trackpads. Phones keep their own momentum scrolling, because nothing written in JavaScript feels better than that.',
-      id: 'Lenis membuat scroll dengan mouse dan trackpad terasa lebih halus. Di HP, scroll tetap memakai momentum bawaannya, karena belum ada yang ditulis dengan JavaScript yang terasa lebih nyaman dari itu.',
+      id: 'Lenis membuat scroll dengan mouse dan trackpad terasa lebih halus. Di HP, scroll tetap memakai momentum bawaannya, karena sejauh ini belum ada scroll buatan JavaScript yang terasa lebih enak dari itu.',
     },
   },
   {
@@ -86,7 +86,7 @@ const DECISIONS: { k: T; v: T; link?: { href: string; label: string } }[] = [
     },
   },
   {
-    k: { en: 'Motion is optional', id: 'Animasi itu pilihan' },
+    k: { en: 'Motion is optional', id: 'Animasi boleh dimatikan' },
     v: {
       en: 'With reduced motion turned on in your system, smoothing and intros switch off and the page simply sits still.',
       id: 'Kalau fitur reduce motion di perangkatmu aktif, efek scroll halus dan animasi pembuka akan dimatikan, sehingga halaman tampil diam saja.',
@@ -187,13 +187,13 @@ function ColophonContent() {
             <span>Colophon</span>
           </span>
           <span className="line">
-            <span className="serif">{t({ en: '& uses', id: '& peralatan' })}</span>
+            <span className="serif">{t({ en: '& uses', id: '& perkakas' })}</span>
           </span>
         </h1>
         <p className="now-lede">
           {t({
             en: 'How this site is made, what it is made with, and the reasons behind the odd parts.',
-            id: 'Bagaimana situs ini dibuat, apa saja yang dipakai, dan alasan di balik bagian-bagiannya yang mungkin terasa tidak biasa.',
+            id: 'Cerita di balik situs ini: cara membuatnya, apa saja yang dipakai, dan alasan di balik bagian-bagian yang mungkin terasa agak beda.',
           })}
         </p>
       </section>

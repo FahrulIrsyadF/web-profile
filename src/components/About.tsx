@@ -13,15 +13,15 @@ const statement = {
     'I turn designs into components, wire them to real APIs, and spend the extra hours on the error states nobody puts in the mockup.',
   ],
   id: [
-    'Sebagian besar pekerjaan saya berkaitan dengan sistem yang tidak boleh sembarangan melakukan kesalahan. Mulai dari kasir yang tanpa sengaja menagih pasien dua kali, keranjang belanja yang menampilkan total harga yang tidak sesuai, hingga agen layanan pelanggan yang bisa mengakses tiket yang seharusnya bukan menjadi kewenangannya.',
-    'Saya mengubah desain menjadi komponen yang fungsional, menghubungkannya dengan API yang sebenarnya, dan meluangkan waktu ekstra untuk menangani berbagai kemungkinan error yang sering kali luput dari perhatian saat proses desain.',
+    'Kebanyakan sistem yang saya kerjakan adalah sistem yang tidak boleh salah. Kasir yang tidak sengaja menagih pasien dua kali, keranjang belanja yang totalnya meleset, atau agen layanan pelanggan yang bisa membuka tiket di luar wewenangnya.',
+    'Saya mengubah desain jadi komponen yang benar-benar jalan, menyambungkannya ke API sungguhan, lalu menyisihkan waktu lebih untuk kasus error yang biasanya terlewat waktu mendesain.',
   ],
 }
 
 const stats = [
-  { v: 4, pad: 1, suffix: { en: 'yrs', id: 'thn' }, label: { en: 'building for production, since 2020', id: 'pengalaman membangun aplikasi production, sejak 2020' } },
+  { v: 4, pad: 1, suffix: { en: 'yrs', id: 'thn' }, label: { en: 'building for production, since 2020', id: 'membangun aplikasi yang dipakai sungguhan, sejak 2020' } },
   { v: 3, pad: 1, suffix: '', label: { en: 'industries: healthcare, commerce, customer support', id: 'bidang industri: kesehatan, e-commerce, dan layanan pelanggan' } },
-  { v: 378, pad: 3, suffix: '', label: { en: 'GPA out of 4.00, D4 Informatics Engineering, Politeknik Negeri Jember', id: 'IPK dari skala 4,00, D4 Teknik Informatika, Politeknik Negeri Jember' }, dot: true },
+  { v: 378, pad: 3, suffix: '', label: { en: 'GPA out of 4.00, D4 Informatics Engineering, Politeknik Negeri Jember', id: 'IPK (skala 4,00), D4 Teknik Informatika, Politeknik Negeri Jember' }, dot: true },
 ]
 
 export function About() {
@@ -49,7 +49,7 @@ export function About() {
 
   return (
     <section id="about" className="section about" ref={root}>
-      <SectionHead index="01" label={t({ en: 'About', id: 'Tentang' })} note={t({ en: 'What I am good at', id: 'Keahlian saya' })} />
+      <SectionHead index="01" label={t({ en: 'About', id: 'Tentang' })} note={t({ en: 'What I am good at', id: 'Yang saya kerjakan' })} />
       <div className="about-statement">
         {statement[lang].map((para, pi) => (
             <p key={pi}>

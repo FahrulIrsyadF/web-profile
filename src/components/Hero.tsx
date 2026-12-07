@@ -178,7 +178,7 @@ export function Hero() {
         <p className="hero-lede">
           {t({
             en: 'I build the interfaces people actually have to use: hospital billing desks, plant shops and support queues. React, Next.js and TypeScript, with a soft spot for difficult forms.',
-            id: 'Saya membangun antarmuka yang memang harus dipakai orang setiap hari, mulai dari meja kasir rumah sakit, toko tanaman, hingga antrean layanan pelanggan. Sehari-hari saya bekerja dengan React, Next.js, dan TypeScript, dan punya ketertarikan tersendiri pada form yang rumit.',
+            id: 'Saya membuat antarmuka yang benar-benar dipakai orang setiap hari: kasir rumah sakit, toko tanaman online, sampai antrean layanan pelanggan. Sehari-hari pakai React, Next.js, dan TypeScript, dan entah kenapa paling senang mengerjakan form yang rumit.',
           })}
         </p>
         <div className="hero-now">

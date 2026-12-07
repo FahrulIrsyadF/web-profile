@@ -66,7 +66,7 @@ export function Lab() {
           <span className="line">
             <span>
               <span className="serif">{t({ en: 'wedding invitations', id: 'undangan pernikahan' })}</span>{' '}
-              {t({ en: 'that move.', id: 'yang bergerak.' })}
+              {t({ en: 'that move.', id: 'yang terasa hidup.' })}
             </span>
           </span>
         </h3>

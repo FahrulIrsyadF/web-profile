@@ -111,7 +111,7 @@ export function DoctorDemo() {
           <span>
             {tr({
               en: 'The emergency unit (IGD) is open 24 hours. Call it instead of waiting for Monday.',
-              id: 'IGD tetap buka 24 jam. Lebih baik hubungi IGD daripada menunggu sampai hari Senin.',
+              id: 'IGD tetap buka 24 jam. Kalau darurat, jangan tunggu Senin, langsung hubungi IGD.',
             })}
           </span>
           <span className="btn-solid dr-igd">{tr({ en: 'Emergency line', id: 'Hubungi IGD' })}</span>

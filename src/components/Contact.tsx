@@ -64,7 +64,7 @@ export function Contact() {
       <SectionHead
         index="08"
         label={t({ en: 'Contact', id: 'Kontak' })}
-        note={t({ en: 'Usually replies within a day', id: 'Biasanya saya balas dalam sehari' })}
+        note={t({ en: 'Usually replies within a day', id: 'Biasanya saya balas di hari yang sama' })}
       />
       <h3 className="contact-big">
         <span className="line">
@@ -72,7 +72,7 @@ export function Contact() {
         </span>
         <span className="line">
           <span>
-            <span className="serif">{t({ en: 'wants', id: 'tak seorang pun' })}</span> {t({ en: 'to fill in?', id: 'mau mengisinya?' })}
+            <span className="serif">{t({ en: 'wants', id: 'bikin malas' })}</span> {t({ en: 'to fill in?', id: 'diisi?' })}
           </span>
         </span>
       </h3>
@@ -88,7 +88,7 @@ export function Contact() {
 
       <div className="contact-grid">
         <div>
-          <span className="label">{t({ en: 'Elsewhere', id: 'Temukan saya di' })}</span>
+          <span className="label">{t({ en: 'Elsewhere', id: 'Ada juga di' })}</span>
           <a href={person.github} target="_blank" rel="noreferrer">
             GitHub <span aria-hidden>↗</span>
           </a>

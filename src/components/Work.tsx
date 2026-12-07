@@ -57,19 +57,19 @@ export function Work() {
       <SectionHead index="02" label={t({ en: 'Work', id: 'Karya' })} note={t({ en: 'Four systems, four specimens', id: 'Empat sistem, empat contoh' })} />
       <h3 className="work-title">
         <span className="line">
-          <span>{t({ en: 'Selected work,', id: 'Karya pilihan,' })}</span>
+          <span>{t({ en: 'Selected work,', id: 'Beberapa karya,' })}</span>
         </span>
         <span className="line">
           <span>
-            <span className="serif">{t({ en: 'rebuilt small', id: 'versi mini' })}</span>{' '}
-            {t({ en: 'so you can poke it.', id: 'yang bisa kamu coba.' })}
+            <span className="serif">{t({ en: 'rebuilt small', id: 'dalam versi mini' })}</span>{' '}
+            {t({ en: 'so you can poke it.', id: 'yang bisa kamu utak-atik.' })}
           </span>
         </span>
       </h3>
       <p className="work-intro">
         {t({
           en: 'Client code stays with clients, so each case below comes with a working miniature of the hard part. The data is made up. The behaviour is the same.',
-          id: 'Kode milik klien tetap menjadi milik klien, jadi setiap studi kasus di bawah ini dilengkapi versi mini dari bagian tersulitnya yang bisa langsung dicoba. Datanya hanya contoh, tapi cara kerjanya sama.',
+          id: 'Kode klien tentu tidak bisa saya bagikan. Sebagai gantinya, tiap studi kasus di bawah dilengkapi versi mini dari bagian tersulitnya yang bisa langsung dicoba. Datanya cuma contoh, tapi cara kerjanya sama persis.',
         })}
       </p>
 

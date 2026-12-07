@@ -51,7 +51,7 @@ export const cases: CaseStudy[] = [
     stack: ['SIMRS', 'SIM Klinik', 'EMR', { en: 'BPJS claims', id: 'Klaim BPJS' }],
     problem: {
       en: 'A cashier at a busy clinic should not be able to charge a patient twice, and nobody should be able to read a patient ID over someone’s shoulder.',
-      id: 'Di klinik yang sedang ramai, kasir tidak boleh sampai menagih pasien dua kali, dan NIK pasien tidak boleh bisa diintip dari balik bahu orang lain.',
+      id: 'Di klinik yang sedang ramai, kasir tidak boleh sampai menagih pasien dua kali, dan NIK pasien tidak boleh terbaca oleh orang yang mengintip dari belakang.',
     },
     points: [
       {
@@ -87,7 +87,7 @@ export const cases: CaseStudy[] = [
     stack: ['Next.js', { en: 'Doctor schedules', id: 'Jadwal dokter' }, { en: 'Online registration', id: 'Pendaftaran online' }],
     problem: {
       en: 'Most patients open it on a phone, often in a hurry, with one question: which doctor is in today, and can I register before I leave home?',
-      id: 'Sebagian besar pasien membukanya lewat HP, sering kali sambil terburu-buru, dengan satu pertanyaan: dokter siapa yang praktik hari ini, dan bisakah saya mendaftar sebelum berangkat dari rumah?',
+      id: 'Kebanyakan pasien membukanya lewat HP, sering sambil buru-buru, dan cuma ingin tahu satu hal: hari ini dokter siapa yang praktik, dan bisa daftar dulu sebelum berangkat?',
     },
     points: [
       {
@@ -138,7 +138,7 @@ export const cases: CaseStudy[] = [
         k: 'RBAC',
         v: {
           en: 'A user access module that lets administrators grant or lock features per user.',
-          id: 'Modul manajemen akses yang memungkinkan admin membuka atau mengunci fitur untuk tiap pengguna.',
+          id: 'Modul manajemen akses, tempat admin membuka atau mengunci fitur untuk tiap pengguna.',
         },
       },
       {
@@ -160,7 +160,7 @@ export const cases: CaseStudy[] = [
     stack: ['React', { en: 'Cart state', id: 'State keranjang' }, 'Payment gateway'],
     problem: {
       en: 'A plant shop where stock, cart subtotal, shipping and the final payment payload have to agree with each other, every single time.',
-      id: 'Toko tanaman online di mana stok, subtotal keranjang, ongkir, dan data pembayaran akhir harus selalu sesuai satu sama lain, tanpa pengecualian.',
+      id: 'Toko tanaman online yang stok, subtotal keranjang, ongkir, dan total pembayarannya harus selalu cocok satu sama lain, tanpa kecuali.',
     },
     points: [
       {
@@ -446,7 +446,7 @@ export const now: { updated: T; place: string; items: { k: T; v: T }[] } = {
       k: { en: 'Playing', id: 'Main' },
       v: {
         en: 'Badminton, whenever the schedule allows. Which, honestly, is not that often.',
-        id: 'Badminton, kalau jadwalnya memungkinkan. Yang sejujurnya, tidak terlalu sering.',
+        id: 'Badminton, kalau sempat. Sayangnya, jarang sempat.',
       },
     },
     { k: { en: 'Reading', id: 'Membaca' }, v: '' },
