@@ -34,10 +34,25 @@ export function scrollToY(y: number, immediate = false) {
   else window.scrollTo({ top: y, behavior: immediate ? 'auto' : 'smooth' })
 }
 
-export function scrollToId(id: string) {
+/**
+ * Where a jump to a section should land. Sections open with a tall top padding, so landing on
+ * the section's edge leaves the heading floating mid-screen and pushes the content below the
+ * fold. Land the section head just under the nav instead.
+ */
+export function sectionY(id: string) {
   const el = document.getElementById(id)
-  if (!el) return
-  scrollToY(id === 'top' ? 0 : el.getBoundingClientRect().top + window.scrollY)
+  if (!el || id === 'top') return 0
+  const top = el.getBoundingClientRect().top + window.scrollY
+  const head = el.querySelector<HTMLElement>('.shead')
+  if (!head) return top
+  const nav = document.querySelector<HTMLElement>('.nav')?.offsetHeight ?? 0
+  const headTop = head.getBoundingClientRect().top + window.scrollY
+  return Math.max(top, headTop - nav - 32)
+}
+
+export function scrollToId(id: string) {
+  if (id !== 'top' && !document.getElementById(id)) return
+  scrollToY(sectionY(id))
 }
 
 /** Scroll progress 0..1 and velocity (px/s, smoothed), shared by everything that reacts to scroll. */

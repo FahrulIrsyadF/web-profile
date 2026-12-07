@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { sections as homeSections, type SectionRef } from '../data/profile'
-import { getLenis, reducedMotion, scrollState, scrollToY } from '../lib/scroll'
+import { getLenis, reducedMotion, scrollState, scrollToId, scrollToY } from '../lib/scroll'
 import { Odometer } from './Odometer'
 import { loaderActive, loaderDone } from '../lib/loader'
 import { useT, type T } from '../lib/i18n'
@@ -172,7 +172,7 @@ export function Ruler({ sections = homeSections }: { sections?: readonly Section
   }
   const onUp = (e: React.PointerEvent) => {
     const { moved, mark } = press.current
-    if (drag.current && !moved && mark) scrollToY(mark.id === 'top' ? 0 : mark.p * scrollState.max)
+    if (drag.current && !moved && mark) scrollToId(mark.id)
     drag.current = false
     railRef.current?.classList.remove('is-drag')
     try {
@@ -230,7 +230,7 @@ export function Ruler({ sections = homeSections }: { sections?: readonly Section
           style={{ top: `calc(${PAD}px + ${m.p} * (100% - ${PAD * 2}px))` }}
           data-id={m.id}
           // Pointer presses are handled on the rail; this covers keyboard activation.
-          onClick={(e) => e.detail === 0 && scrollToY(m.id === 'top' ? 0 : m.p * scrollState.max)}
+          onClick={(e) => e.detail === 0 && scrollToId(m.id)}
           aria-label={`${t({ en: 'Go to', id: 'Ke' })} ${t(m.label)}`}
         >
           <span className="ruler-mark-line" />
