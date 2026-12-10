@@ -360,6 +360,110 @@
   }
 }
 
+/* Whole sites in the lab: a desktop shot in a browser frame with the phone shot leaning on it. */
+.lab-more {
+  margin-top: clamp(72px, 9vw, 140px);
+}
+.lab-more > .label {
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.site {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.site-shots {
+  position: relative;
+  display: block;
+  padding: 0 8% 10% 0;
+}
+.site-browser {
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--line-2);
+  background: var(--bg);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.6s var(--ease);
+}
+.site-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--mute);
+}
+.site-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-2);
+}
+.site-bar span {
+  margin-left: 10px;
+}
+.site-browser img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.site-phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26%;
+}
+.site-shots:hover .site-browser {
+  transform: translateY(-6px);
+}
+.site-shots:hover .site-phone {
+  transform: translateY(-14px) rotate(-2deg);
+}
+.site-info {
+  display: grid;
+  gap: 12px;
+}
+.site-tag {
+  color: var(--accent);
+}
+.site-title {
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.site-kicker {
+  margin-top: -4px;
+  color: var(--accent);
+  font-size: clamp(20px, 1.8vw, 26px);
+}
+.site-desc {
+  color: var(--mute);
+  font-size: 15px;
+}
+.site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+}
+.site-tech {
+  color: var(--mute);
+}
+@media (max-width: 899px) {
+  .site {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- court ---------- */
 .court-grid {
   display: grid;

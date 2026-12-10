@@ -467,6 +467,65 @@ export const now: { updated: T; place: string; items: { k: T; v: T }[] } = {
  * The "Uses" half of /colophon/. Fill in what you actually use; groups with no items are hidden.
  * Example: { k: 'Editor', v: 'VS Code' }
  */
+export type LabSite = {
+  id: string
+  url: string
+  host: string
+  tag: T
+  title: string
+  kicker: T
+  desc: T
+  points: { k: T; v: T }[]
+  tech: string
+}
+
+/** Whole sites built for practice, with no client behind them. Shots live in /lab-shots/<id>*.jpg. */
+export const labSites: LabSite[] = [
+  {
+    id: 'catering',
+    url: 'https://catering-web-lab.vercel.app/',
+    host: 'catering-web-lab.vercel.app',
+    tag: { en: 'Side project · no client', id: 'Proyek iseng · tanpa klien' },
+    title: 'Dapur Nusantara Catering',
+    kicker: { en: 'A catering site that ends in WhatsApp', id: 'Situs catering yang berujung di WhatsApp' },
+    desc: {
+      en: 'A catering website I built on my own initiative: profile, menu and packages, with ordering that ends in a ready-to-send WhatsApp message. No login, no online payment, no server: the order lives in the browser. The business, menu and prices are made up.',
+      id: 'Website catering yang saya buat atas inisiatif sendiri: profil, katalog menu, dan paket, dengan alur pesan yang berakhir di pesan WhatsApp siap kirim. Tanpa login, tanpa pembayaran online, tanpa server: pesanan tersimpan di browser. Nama usaha, menu, dan harganya fiktif.',
+    },
+    points: [
+      {
+        k: { en: 'Order', id: 'Pesanan' },
+        v: {
+          en: 'Packages, single dishes and a custom menu share one order list that survives a refresh and stays in sync across tabs.',
+          id: 'Paket, menu satuan, dan menu racikan masuk ke satu daftar pesanan yang tetap ada setelah refresh dan sinkron antar-tab.',
+        },
+      },
+      {
+        k: 'WhatsApp',
+        v: {
+          en: 'Event details are checked on the page first, then turned into a tidy message with an order number, previewed before it opens wa.me.',
+          id: 'Detail acara dicek dulu di halaman, lalu jadi pesan rapi bernomor pesanan yang bisa dipratinjau sebelum membuka wa.me.',
+        },
+      },
+      {
+        k: { en: 'Builder', id: 'Racik menu' },
+        v: {
+          en: 'Pick carbs, mains, sides and sambal within each step’s limits, with a live estimate per pax. A portion calculator sits on the package pages.',
+          id: 'Pilih karbo, lauk, sayur, dan sambal sesuai batas tiap langkah, dengan estimasi harga per pax yang langsung berubah. Ada juga kalkulator porsi di halaman paket.',
+        },
+      },
+      {
+        k: { en: 'Quality', id: 'Kualitas' },
+        v: {
+          en: 'Static pages, about 11 KB of app JavaScript, local SEO with JSON-LD, and WCAG 2.2 AA checked with axe in the end-to-end tests.',
+          id: 'Halaman statis, JavaScript aplikasi sekitar 11 KB, SEO lokal dengan JSON-LD, dan WCAG 2.2 AA yang dicek dengan axe di test end-to-end.',
+        },
+      },
+    ],
+    tech: 'Next.js 16 · Tailwind v4 · TypeScript · Playwright + axe',
+  },
+]
+
 export const uses: { group: T; items: { k: T; v: T }[] }[] = [
   { group: { en: 'Desk', id: 'Meja kerja' }, items: [] },
   { group: { en: 'Software', id: 'Perangkat lunak' }, items: [] },

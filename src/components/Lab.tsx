@@ -2,7 +2,7 @@ import { useMemo, useRef } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import qrcode from 'qrcode-generator'
-import { labDemos } from '../data/profile'
+import { labDemos, labSites } from '../data/profile'
 import { reducedMotion } from '../lib/scroll'
 import { SectionHead } from './SectionHead'
 import { useT } from '../lib/i18n'
@@ -112,6 +112,48 @@ export function Lab() {
             {t({ en: 'Scan to open it on yours.', id: 'Scan untuk membukanya di HP kamu.' })}
           </span>
         </div>
+      </div>
+
+      <div className="lab-more">
+        <p className="label">{t({ en: 'Also in the lab', id: 'Juga di Lab' })}</p>
+        {labSites.map((s) => (
+          <article key={s.id} className="site">
+            <a href={s.url} target="_blank" rel="noreferrer" className="site-shots" tabIndex={-1} aria-hidden>
+              <span className="site-browser">
+                <span className="site-bar mono">
+                  <i />
+                  <i />
+                  <i />
+                  <span>{s.host}</span>
+                </span>
+                <img src={`/lab-shots/${s.id}-desktop.jpg`} alt="" loading="lazy" width={1280} height={800} />
+              </span>
+              <span className="phone-frame site-phone">
+                <img src={`/lab-shots/${s.id}.jpg`} alt="" loading="lazy" width={390} height={844} />
+              </span>
+            </a>
+            <div className="site-info">
+              <span className="mono small site-tag">{t(s.tag)}</span>
+              <h4 className="site-title">{s.title}</h4>
+              <p className="site-kicker serif">{t(s.kicker)}</p>
+              <p className="site-desc">{t(s.desc)}</p>
+              <dl className="case-points">
+                {s.points.map((p) => (
+                  <div key={t(p.k)}>
+                    <dt className="mono">{t(p.k)}</dt>
+                    <dd>{t(p.v)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="site-foot">
+                <span className="mono small site-tech">{s.tech}</span>
+                <a className="btn-line" href={s.url} target="_blank" rel="noreferrer">
+                  {t({ en: 'Visit the site', id: 'Kunjungi situsnya' })} <span aria-hidden>↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   )
