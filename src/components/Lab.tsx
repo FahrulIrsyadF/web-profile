@@ -5,6 +5,7 @@ import qrcode from 'qrcode-generator'
 import { labDemos, labSites } from '../data/profile'
 import { reducedMotion } from '../lib/scroll'
 import { SectionHead } from './SectionHead'
+import { LabApps } from './LabApps'
 import { useT } from '../lib/i18n'
 
 /** QR code as SVG path data, so it inherits the theme colour. */
@@ -113,6 +114,8 @@ export function Lab() {
           </span>
         </div>
       </div>
+
+      <LabApps />
 
       <div className="lab-more">
         <p className="label">{t({ en: 'Also in the lab', id: 'Juga di Lab' })}</p>

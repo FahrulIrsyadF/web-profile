@@ -27,6 +27,9 @@ npm run build    # outputs dist/, static, deploy anywhere (Vercel, Netlify, GitH
   The music is an original loop synthesised for the lab (`public/lab-audio/`). Card previews in `public/lab-shots/`
   are screenshots of these demos. **Do not copy files from the real invitation lab into `src-lab/` without
   anonymising them again**: check names, dates, addresses, accounts, Instagram handles and the seal monogram.
+- **Apps in the Lab** (`src/components/LabApps.tsx`, copy in `labApps`): Exspend and Sedapur, one screen per
+  feature in `public/lab-shots/apps/`. Both are private apps: the screens come from local copies filled with
+  made-up data. **Never screenshot the real instances for this.**
 - **Off court**: a to-scale badminton court you can rally on. Best rally is kept in localStorage.
 - **/now/**: a now page. Entries live in `now` inside `src/data/profile.ts`; empty ones are hidden.
 

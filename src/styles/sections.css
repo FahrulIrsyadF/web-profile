@@ -360,6 +360,152 @@
   }
 }
 
+/* Private apps in the lab: pick a feature, the phone shows its screen. */
+.lab-apps > .label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'stage head'
+    'stage tabs'
+    'stage notes'
+    'stage foot';
+  grid-template-rows: auto auto auto 1fr;
+  gap: 28px clamp(32px, 5vw, 80px);
+  padding: clamp(28px, 4vw, 56px) 0;
+}
+.app + .app {
+  border-top: 1px solid var(--line);
+}
+.app-head {
+  grid-area: head;
+  display: grid;
+  gap: 12px;
+}
+.app-tabs {
+  grid-area: tabs;
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.app-tabs button {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  min-height: 48px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  transition:
+    color 0.2s,
+    padding 0.4s var(--ease);
+}
+.app-tabs button:hover {
+  color: var(--fg);
+}
+.app-tabs button[aria-selected='true'] {
+  color: var(--fg);
+  padding-left: 10px;
+}
+.app-tabs button[aria-selected='true'] .small {
+  color: var(--accent);
+}
+/* Its two halves are placed on the .app grid: the note stays next to the list it explains. */
+.app-panel {
+  display: contents;
+}
+.app-stage {
+  grid-area: stage;
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 3vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.app-stage .phone-frame {
+  width: min(100%, 290px);
+}
+.app-stage img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.app-stage img.is-on {
+  opacity: 1;
+}
+/* The screens have their own header where the notch would sit. */
+.app-stage .phone-frame::after {
+  display: none;
+}
+.app-notes {
+  grid-area: notes;
+  display: grid;
+  font-size: 15px;
+}
+.app-notes p {
+  grid-area: 1 / 1;
+  max-width: 34em;
+  visibility: hidden;
+}
+.app-notes p.is-on {
+  visibility: visible;
+}
+.app-foot {
+  grid-area: foot;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  color: var(--mute);
+  font-size: 14px;
+}
+@media (max-width: 899px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'tabs' 'stage' 'notes' 'foot';
+    grid-template-rows: none;
+    gap: 20px;
+  }
+  /* The list becomes a swipeable row, so the phone stays in view while switching. */
+  .app-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin: 0 calc(-1 * var(--g));
+    padding: 4px var(--g);
+    border: 0;
+    scrollbar-width: none;
+  }
+  .app-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .app-tabs button,
+  .app-tabs button[aria-selected='true'] {
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    font-size: 14px;
+  }
+  .app-tabs button[aria-selected='true'] {
+    border-color: var(--fg);
+  }
+  .app-stage .phone-frame {
+    width: min(72%, 260px);
+  }
+}
+
 /* Whole sites in the lab: a desktop shot in a browser frame with the phone shot leaning on it. */
 .lab-more {
   margin-top: clamp(72px, 9vw, 140px);

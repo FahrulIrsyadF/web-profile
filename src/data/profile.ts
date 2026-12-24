@@ -463,6 +463,133 @@ export const now: { updated: T; place: string; items: { k: T; v: T }[] } = {
   ],
 }
 
+export type LabApp = {
+  id: string
+  title: string
+  kicker: T
+  desc: T
+  /** `shot` is a file in /lab-shots/apps/, without the extension. */
+  features: { shot: string; k: T; v: T }[]
+  also: T
+  tech: string
+}
+
+/** Apps built for my own use. They sit behind a login, so they are shown as screens filled with made-up data. */
+export const labApps: LabApp[] = [
+  {
+    id: 'exspend',
+    title: 'Exspend',
+    kicker: { en: 'A finance tracker that looks ahead', id: 'Pencatat keuangan yang melihat ke depan' },
+    desc: {
+      en: 'Most trackers tell you where the money went. This one also answers how much is still safe to spend before the next payday.',
+      id: 'Kebanyakan aplikasi keuangan hanya mencatat uang yang sudah keluar. Yang ini juga menjawab berapa yang masih aman dibelanjakan sampai gajian berikutnya.',
+    },
+    features: [
+      {
+        shot: 'exspend-safe',
+        k: { en: 'Safe to spend', id: 'Aman dibelanjakan' },
+        v: {
+          en: 'Sets aside unpaid bills, debts and pending drafts, then divides what is left by the days until payday. Every deduction is listed.',
+          id: 'Menyisihkan tagihan, utang, dan draft yang belum dicatat, lalu membagi sisanya dengan jumlah hari sampai gajian. Semua potongannya dirinci.',
+        },
+      },
+      {
+        shot: 'exspend-drafts',
+        k: { en: 'Automatic drafts', id: 'Draft otomatis' },
+        v: {
+          en: 'Bank notification emails turn into drafts to approve. Transfers between your own wallets are recognised, so they do not count as spending.',
+          id: 'Email notifikasi bank berubah jadi draft yang tinggal disetujui. Transfer antar-wallet sendiri dikenali, jadi tidak terhitung sebagai pengeluaran.',
+        },
+      },
+      {
+        shot: 'exspend-forecast',
+        k: { en: '90-day forecast', id: 'Proyeksi 90 hari' },
+        v: {
+          en: 'Projects the balance from paydays, bills and spending habits, and points out the lowest day.',
+          id: 'Memperkirakan saldo dari jadwal gajian, tagihan, dan kebiasaan belanja, lalu menunjukkan kapan saldo paling rendah.',
+        },
+      },
+      {
+        shot: 'exspend-insights',
+        k: 'Insight',
+        v: {
+          en: 'Cash flow by week, month, quarter or year, compared with the same stretch of the previous period.',
+          id: 'Arus kas per minggu, bulan, tiga bulan, atau tahun, dibandingkan dengan rentang yang sama di periode sebelumnya.',
+        },
+      },
+      {
+        shot: 'exspend-vehicle',
+        k: { en: 'Vehicle care', id: 'Perawatan motor' },
+        v: {
+          en: 'Workshop payments double as a service log, so the next oil change and service get their own reminders.',
+          id: 'Pembayaran bengkel sekaligus jadi riwayat servis, sehingga jadwal ganti oli dan servis berikutnya ikut diingatkan.',
+        },
+      },
+    ],
+    also: {
+      en: 'Also: entry by plain sentence with AI, PDF statement import, budgets, recurring bills, debts, investments, notifications.',
+      id: 'Ada juga: input kalimat biasa lewat AI, impor e-statement PDF, budget, tagihan rutin, utang piutang, investasi, dan notifikasi.',
+    },
+    tech: 'Next.js 16 · TypeScript · Tailwind v4 · Drizzle · Turso · PWA',
+  },
+  {
+    id: 'sedapur',
+    title: 'Sedapur',
+    kicker: { en: 'A meal planner that does the shopping list', id: 'Meal planner yang menyusun daftar belanjanya' },
+    desc: {
+      en: 'Plan the week’s meals and the shopping list writes itself, minus what is already in the kitchen. It is local-first, so it keeps working without a signal.',
+      id: 'Susun menu seminggu, lalu daftar belanjanya jadi sendiri, dikurangi bahan yang masih ada di dapur. Datanya tersimpan di HP dulu, jadi tetap jalan tanpa sinyal.',
+    },
+    features: [
+      {
+        shot: 'sedapur-menu',
+        k: { en: 'Weekly menu', id: 'Menu mingguan' },
+        v: {
+          en: 'Lunch and dinner for the week, with servings per meal. Copy last week, reuse a template, or get a nudge when a dish repeats too often.',
+          id: 'Menu siang dan malam selama seminggu, lengkap dengan porsinya. Bisa menyalin minggu lalu, memakai template, dan diingatkan kalau satu masakan terlalu sering muncul.',
+        },
+      },
+      {
+        shot: 'sedapur-shop',
+        k: { en: 'Shopping mode', id: 'Mode belanja' },
+        v: {
+          en: 'Ingredients from every recipe are added up and grouped by aisle. Big rows to tick with one thumb, offline too, and shared live with the household.',
+          id: 'Bahan dari semua resep dijumlahkan dan dikelompokkan per kategori. Barisnya besar, mudah dicentang dengan satu jempol, bisa offline, dan tersinkron dengan anggota rumah.',
+        },
+      },
+      {
+        shot: 'sedapur-ideas',
+        k: { en: 'Cook what you have', id: 'Masak dari yang ada' },
+        v: {
+          en: 'Ranks recipes by what is in stock and puts ingredients that are about to spoil first. Whatever is missing goes to the list in one tap.',
+          id: 'Mengurutkan resep berdasarkan stok di rumah dan mendahulukan bahan yang hampir tidak segar. Yang kurang masuk daftar belanja dengan satu ketukan.',
+        },
+      },
+      {
+        shot: 'sedapur-price',
+        k: { en: 'Price history', id: 'Riwayat harga' },
+        v: {
+          en: 'Every shopping trip records prices per unit, so the same ingredient can be compared across shops and months.',
+          id: 'Setiap belanja mencatat harga per satuan, jadi bahan yang sama bisa dibandingkan antar-toko dan antar-bulan.',
+        },
+      },
+      {
+        shot: 'sedapur-cook',
+        k: { en: 'Cook mode', id: 'Mode masak' },
+        v: {
+          en: 'One step per screen in large type, several timers at once, and a screen that stays on.',
+          id: 'Satu langkah per layar dengan teks besar, beberapa timer sekaligus, dan layar yang tidak mati sendiri.',
+        },
+      },
+    ],
+    also: {
+      en: 'Also: recipe import from a link, receipt and barcode scanning, meal prep, nutrition. Finished trips can land in Exspend as a draft.',
+      id: 'Ada juga: impor resep dari tautan, scan struk dan barcode, meal prep, dan info gizi. Belanja yang selesai bisa langsung masuk ke Exspend sebagai draft.',
+    },
+    tech: 'React 19 · Vite · Dexie · Hono · Drizzle · Turso · PWA',
+  },
+]
+
 /**
  * The "Uses" half of /colophon/. Fill in what you actually use; groups with no items are hidden.
  * Example: { k: 'Editor', v: 'VS Code' }
